@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala</title>
+<title>Uma_Tec Solutions – Premium Phones, Laptops & TVs in Kampala</title>
 <meta name="description" content="Genuine phones, laptops, TVs and accessories with warranty. Same day delivery in Kampala, pay on delivery.">
 <style>
 :root{--bg:#0b0d14;--card:#141826;--sec:#1c2133;--bd:#2a3047;--fg:#f3f5fa;--mut:#9aa3bd;--pri:#5b7cff;--acc:#ff4d5e;--ok:#25d366;--gold:#f5b942;--grad:linear-gradient(135deg,#5b7cff,#ff4d5e)}
@@ -40,6 +40,16 @@ h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.03;font-weight:800;margin-to
 .stats{display:flex;gap:32px;margin-top:36px}.stats b{font-size:24px;display:block}.stats span{font-size:12px;color:var(--mut)}
 .heroart{border-radius:24px;border:1px solid var(--bd);background:radial-gradient(circle at 30% 20%,#27305a,var(--card));padding:32px;display:flex;justify-content:center;align-items:flex-end;gap:16px;min-height:280px}
 .heroart svg{max-height:240px;width:auto}
+.slider{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--bd);background:radial-gradient(circle at 30% 20%,#27305a,var(--card))}
+.track{display:flex;transition:transform .6s ease}
+.slide{flex:0 0 100%;min-height:360px;padding:28px 28px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.slide .vis{height:170px;display:flex;justify-content:center;align-items:flex-end;gap:16px}
+.slide .vis svg{height:100%;width:auto}.slide .vis .big{font-size:90px;line-height:1;align-self:center}
+.slide h3{font-size:26px;font-weight:700}.slide p{color:var(--mut);font-size:14px;margin-top:6px}
+.sl{position:absolute;top:38%;width:36px;height:36px;border-radius:50%;background:rgba(20,24,38,.85);border:1px solid var(--bd);font-size:20px;line-height:1}
+.prev{left:10px}.next{right:10px}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots button{width:8px;height:8px;border-radius:4px;background:var(--bd);transition:.3s}.dots button.on{width:26px;background:var(--pri)}
 h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700}
 section{padding:48px 0}
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
@@ -124,13 +134,13 @@ footer small{color:var(--mut);font-size:12px}
 <div class="top">Same day delivery in Kampala · Upcountry next day · Pay with MoMo, Airtel or cash on delivery</div>
 
 <header class="glass"><div class="wrap hrow">
-  <a href="#home" class="logo" aria-label="Uma Tech Solutions home"><i>U</i><span><b>UMA <span class="g">TECH</span></b><small>SOLUTIONS</small></span></a>
+  <a href="#home" class="logo" aria-label="Uma_Tec Solutions home"><i>U</i><span><b>UMA<span class="g">_TEC</span></b><small>SOLUTIONS</small></span></a>
   <nav class="m">
     <button data-go="phones">Phones</button><button data-go="laptops">Laptops</button><button data-go="tvs">TVs</button><button data-go="accessories">Accessories</button><button data-go="deals">Deals</button>
     <a href="#services">Repairs &amp; IT</a><a href="#contact">Contact</a>
   </nav>
   <div class="sp">
-    <a class="btn b3 hide-s" style="padding:8px 16px;font-size:14px" data-wa="Hello Uma Tech" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="btn b3 hide-s" style="padding:8px 16px;font-size:14px" data-wa="Hello Uma_Tec Solutions" target="_blank" rel="noopener">💬 WhatsApp</a>
     <button class="cartb" id="openCart" aria-label="Cart">🛍<span id="cnt" hidden>0</span></button>
   </div>
 </div></header>
@@ -143,7 +153,12 @@ footer small{color:var(--mut);font-size:12px}
     <div class="row"><button class="btn b1" data-go="all">Shop now →</button><button class="btn b2" data-go="deals">View deals</button></div>
     <div class="stats"><div><b>5k+</b><span>Happy customers</span></div><div><b>1 yr</b><span>Warranty on new</span></div><div><b>24h</b><span>Kampala delivery</span></div></div>
   </div>
-  <div class="heroart" id="heroart" aria-label="Phone, laptop and earbuds"></div>
+  <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="Phones, computers and support">
+    <div class="track" id="track"></div>
+    <button class="sl prev" id="prev" aria-label="Previous slide">‹</button>
+    <button class="sl next" id="next" aria-label="Next slide">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
 </div></section>
 
 <section class="wrap">
@@ -189,7 +204,7 @@ footer small{color:var(--mut);font-size:12px}
     <div class="box"><span class="ic">💳</span><h3>3. Pay on delivery</h3><p>Check it works, then pay with MoMo, Airtel or cash.</p></div>
   </div>
   <div class="trade"><div><span style="color:var(--gold);font-weight:600;font-size:14px">🔄 Trade-in</span><h3>Swap your old phone for a better one</h3><p>Bring your old phone or laptop and pay only the difference. Get a free valuation on WhatsApp.</p></div>
-  <a class="btn b1" data-wa="Hello Uma Tech, I'd like a trade-in valuation for my device" target="_blank" rel="noopener">Get my valuation →</a></div>
+  <a class="btn b1" data-wa="Hello Uma_Tec Solutions, I'd like a trade-in valuation for my device" target="_blank" rel="noopener">Get my valuation →</a></div>
 </section>
 
 <section class="wrap">
@@ -211,21 +226,21 @@ footer small{color:var(--mut);font-size:12px}
 
 <section class="wrap" id="contact" style="scroll-margin-top:80px"><div class="contact">
   <div><h2>Visit or chat with us today</h2><p style="opacity:.85;margin-top:10px">Ask for the latest prices, trade-ins and stock — we reply fast on WhatsApp.</p>
-    <a class="btn" style="background:var(--bg);margin-top:22px" data-wa="Hello Uma Tech" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+    <a class="btn" style="background:var(--bg);margin-top:22px" data-wa="Hello Uma_Tec Solutions" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
   <ul><li id="s-addr"></li><li id="s-hours"></li><li id="s-phone"></li></ul>
 </div></section>
 
 <footer><div class="wrap">
-  <a href="#home" class="logo" style="justify-content:center"><i>U</i><span style="text-align:left"><b>UMA <span class="g">TECH</span></b><small>SOLUTIONS</small></span></a>
+  <a href="#home" class="logo" style="justify-content:center"><i>U</i><span style="text-align:left"><b>UMA<span class="g">_TEC</span></b><small>SOLUTIONS</small></span></a>
   <div class="pay"><span>MTN MoMo</span><span>Airtel Money</span><span>VISA</span><span>Mastercard</span><span>Cash on Delivery</span></div>
-  <small>© Uma Tech Solutions · Kampala, Uganda · All rights reserved</small>
+  <small>© Uma_Tec Solutions · Kampala, Uganda · All rights reserved</small>
 </div></footer>
 
 <div class="toast glass" id="toast" role="status"></div>
-<a class="fab" data-wa="Hello Uma Tech" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<a class="fab" data-wa="Hello Uma_Tec Solutions" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 <nav class="bar glass" aria-label="Quick menu">
   <a href="#home"><span>🏠</span>Home</a><button data-go="all"><span>▦</span>Shop</button>
-  <a data-wa="Hello Uma Tech" target="_blank" rel="noopener" style="color:var(--ok)"><span>💬</span>WhatsApp</a>
+  <a data-wa="Hello Uma_Tec Solutions" target="_blank" rel="noopener" style="color:var(--ok)"><span>💬</span>WhatsApp</a>
   <button class="c" id="openCart2"><span>🛍</span><em style="font-style:normal" id="cnt2">Cart</em></button>
 </nav>
 
@@ -322,7 +337,7 @@ function renderCart(){
  $("#sub").textContent=fmt(t.sub);$("#fee").textContent=fmt(t.fee);$("#tot").textContent=fmt(t.total);
  $("#dopt").innerHTML=[["kampala","Kampala"],["upcountry","Upcountry"],["pickup","Pickup"]].map(function(d){return'<button data-del="'+d[0]+'" class="'+(S.del===d[0]?"on":"")+'">'+d[1]+'</button>'}).join("");
  var lines=Object.keys(S.cart).map(function(id){var p=byId(id);return p?"• "+p.name+" x"+S.cart[id]+" – "+fmt(p.price*S.cart[id]):""}).join("\n");
- $("#order").href=wa("Hello Uma Tech, I'd like to order:\n"+lines+"\nDelivery: "+S.del+" ("+fmt(t.fee)+")\nTotal: "+fmt(t.total));
+ $("#order").href=wa("Hello Uma_Tec Solutions, I'd like to order:\n"+lines+"\nDelivery: "+S.del+" ("+fmt(t.fee)+")\nTotal: "+fmt(t.total));
 }
 var tt;
 function toast(name){var t=$("#toast");t.innerHTML="✓ "+name+" added <button data-open='cartov'>View cart</button>";t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
@@ -335,7 +350,7 @@ function quick(id){
  $("#qv").innerHTML='<button class="x glass" data-close="qvov" aria-label="Close">✕</button><div class="pimg">'+art(p.cat)+'</div><div class="qi"><p class="cn">'+p.cat+' · '+p.cond+'</p><h3 style="font-size:24px">'+p.name+'</h3><div><b style="font-size:24px">'+fmt(p.price)+'</b>'+(p.old?'<s style="display:block;color:var(--mut);font-size:14px">'+fmt(p.old)+'</s>':'')+'</div>'+
   '<div class="dl"><div><small>RAM</small><b>'+p.ram+'</b></div><div><small>Storage</small><b>'+p.storage+'</b></div><div><small>Warranty</small><b>'+p.warranty+'</b></div></div>'+
   '<ul><li>✅ Tested &amp; certified genuine</li><li>✅ Same day Kampala delivery</li><li>✅ Pay on delivery</li></ul>'+
-  '<div class="row" style="margin:0"><button class="btn b1" data-addclose="'+p.id+'">Add to cart</button><a class="btn b3" target="_blank" rel="noopener" href="'+wa("Hello Uma Tech, is the "+p.name+" ("+fmt(p.price)+") available?")+'">💬 WhatsApp</a></div></div>';
+  '<div class="row" style="margin:0"><button class="btn b1" data-addclose="'+p.id+'">Add to cart</button><a class="btn b3" target="_blank" rel="noopener" href="'+wa("Hello Uma_Tec Solutions, is the "+p.name+" ("+fmt(p.price)+") available?")+'">💬 WhatsApp</a></div></div>';
  openOv("qvov");
 }
 
@@ -362,9 +377,25 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeOv("qv
 /* static bits */
 document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"))});
 $("#s-addr").textContent="📍 "+SHOP.addr;$("#s-hours").textContent="🕒 "+SHOP.hours;$("#s-phone").textContent="📞 "+SHOP.phone;
-$("#heroart").innerHTML='<div style="height:240px">'+art("phones")+'</div><div style="height:200px;align-self:center">'+art("laptops")+'</div><div style="height:130px">'+art("accessories")+'</div>';
+var SLIDES=[
+ {t:"Phones",d:"iPhone, Samsung, Tecno and more — new and UK used, with warranty.",v:art("phones")+art("phones")+art("phones"),b:'<button class="btn b1" data-go="phones">Shop phones →</button>'},
+ {t:"Computers",d:"MacBook, HP, Dell laptops and Smart TVs, tested and ready to deliver.",v:art("laptops")+art("tvs"),b:'<button class="btn b1" data-go="laptops">Shop computers →</button>'},
+ {t:"Support",d:"Phone repairs, laptop & IT support and CCTV installation. Most fixes done same day.",v:'<span class="big">🔧</span>'+art("accessories")+'<span class="big">📹</span>',b:'<a class="btn b3" target="_blank" rel="noopener" href="'+wa("Hello Uma_Tec Solutions, I need support")+'">💬 Get support</a>'}
+];
+var cur=0,timer;
+$("#track").innerHTML=SLIDES.map(function(x,i){return'<div class="slide" role="group" aria-label="'+(i+1)+' of '+SLIDES.length+'"><div class="vis">'+x.v+'</div><div><h3>'+x.t+'</h3><p>'+x.d+'</p></div><div>'+x.b+'</div></div>'}).join("");
+$("#dots").innerHTML=SLIDES.map(function(x,i){return'<button data-sl="'+i+'" aria-label="Go to '+x.t+'"></button>'}).join("");
+function show(i){cur=(i+SLIDES.length)%SLIDES.length;$("#track").style.transform="translateX(-"+cur*100+"%)";document.querySelectorAll("#dots button").forEach(function(b,k){b.classList.toggle("on",k===cur)})}
+function auto(){clearInterval(timer);if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(function(){show(cur+1)},4500)}
+$("#prev").onclick=function(){show(cur-1);auto()};$("#next").onclick=function(){show(cur+1);auto()};
+$("#dots").onclick=function(e){var b=e.target.closest("[data-sl]");if(b){show(+b.dataset.sl);auto()}};
+var sl=$("#slider"),x0=null;
+sl.onmouseenter=function(){clearInterval(timer)};sl.onmouseleave=auto;
+sl.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+sl.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(cur+(dx<0?1:-1));auto()}x0=null});
+show(0);auto();
 $("#svc").innerHTML=[["📱","Phone repairs","Screens, batteries, charging ports — most fixed same day."],["🔧","Laptop & IT support","Upgrades, software, networks and office setup."],["📹","CCTV installation","Home and business security cameras, installed and configured."]].map(function(s){
- return'<div class="box"><span class="ic">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a class="l" target="_blank" rel="noopener" href="'+wa("Hello Uma Tech, I'd like to book: "+s[1])+'">Book on WhatsApp →</a></div>'}).join("");
+ return'<div class="box"><span class="ic">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a class="l" target="_blank" rel="noopener" href="'+wa("Hello Uma_Tec Solutions, I'd like to book: "+s[1])+'">Book on WhatsApp →</a></div>'}).join("");
 
 load();renderChips();renderGrid();renderCart();
 </script>
