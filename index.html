@@ -1,365 +1,372 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Cctv, Headphones, Laptop, MessageCircle, Minus, Heart, Eye, RefreshCw, ChevronDown, Home, Grid3x3, BadgeCheck, CreditCard, Plus, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck, Tv, Wallet, Wrench, X, MapPin, Clock, Phone } from "lucide-react";
-import hero from "@/assets/hero-devices.jpg";
-import { DeviceArt } from "@/components/shop/DeviceArt";
-import { FILTERS, PHONE_CATS, PRODUCTS, SHOP, cartTotal, fmt, waLink, type Product } from "@/components/shop/data";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala</title>
+<meta name="description" content="Genuine phones, laptops, TVs and accessories with warranty. Same day delivery in Kampala, pay on delivery.">
+<style>
+:root{--bg:#0b0d14;--card:#141826;--sec:#1c2133;--bd:#2a3047;--fg:#f3f5fa;--mut:#9aa3bd;--pri:#5b7cff;--acc:#ff4d5e;--ok:#25d366;--gold:#f5b942;--grad:linear-gradient(135deg,#5b7cff,#ff4d5e)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.glass{background:rgba(20,24,38,.75);backdrop-filter:blur(12px);border:1px solid var(--bd)}
+.top{background:var(--grad);text-align:center;font-size:12px;padding:8px 12px;font-weight:600}
+header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--bd)}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo b{font-size:18px;letter-spacing:.05em;display:block;line-height:1}
+.logo small{font-size:9px;letter-spacing:.35em;color:var(--mut);font-weight:700}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.m{display:none;margin-left:24px;gap:22px;font-size:14px;color:var(--mut)}
+nav.m button,nav.m a:hover{color:var(--mut)}nav.m button:hover,nav.m a:hover{color:var(--fg)}
+.sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 24px;font-weight:600;transition:transform .2s}
+.btn:hover{transform:scale(1.03)}
+.b1{background:var(--pri);color:#fff}.b2{border:1px solid var(--bd);background:var(--sec)}.b3{background:var(--ok);color:#06210f}
+.cartb{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--sec)}
+.cartb span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.hero{padding:56px 0 48px;position:relative}
+.hero:before{content:"";position:absolute;left:-160px;top:20px;width:380px;height:380px;border-radius:50%;background:rgba(91,124,255,.25);filter:blur(80px);z-index:-1}
+.hg{display:grid;gap:40px;align-items:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:500}
+h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.03;font-weight:800;margin-top:22px}
+.lead{color:var(--mut);max-width:480px;margin-top:18px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:flex;gap:32px;margin-top:36px}.stats b{font-size:24px;display:block}.stats span{font-size:12px;color:var(--mut)}
+.heroart{border-radius:24px;border:1px solid var(--bd);background:radial-gradient(circle at 30% 20%,#27305a,var(--card));padding:32px;display:flex;justify-content:center;align-items:flex-end;gap:16px;min-height:280px}
+.heroart svg{max-height:240px;width:auto}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700}
+section{padding:48px 0}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;text-align:left;transition:.25s}
+.cat:hover{transform:translateY(-4px);border-color:var(--pri)}
+.cat .ic{font-size:30px}.cat p{font-weight:600;font-size:18px;margin-top:18px}.cat small{color:var(--mut);font-size:12px}
+.tools{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--sec);border-radius:999px;padding:10px 16px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:inherit;font-size:14px}
+.frow{display:flex;gap:8px;align-items:center;margin-top:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex:1;min-width:0}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--sec);color:var(--mut);font-size:14px;font-weight:500}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+select{background:var(--sec);color:var(--fg);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.pc:hover{transform:translateY(-4px);border-color:var(--pri)}
+.pimg{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,var(--sec),var(--card));padding:18px}
+.pimg svg{height:100%;width:100%}
+.badge{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+.off{position:absolute;right:10px;top:10px;background:var(--acc);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.acts{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.acts button{width:32px;height:32px;border-radius:50%;font-size:14px}
+.pb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cn{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--pri);text-transform:uppercase}
+.pb h3{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.specs{display:flex;flex-wrap:wrap;gap:5px}.specs span{background:var(--sec);color:var(--mut);font-size:11px;padding:2px 8px;border-radius:6px}
+.pf{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pf b{font-size:14px}.pf s{display:block;font-size:12px;color:var(--mut)}
+.add{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;font-size:22px;flex:none}
+.perks,.three{display:grid;gap:16px}
+.perks{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:24px}
+.perk{display:flex;gap:14px;align-items:center}.perk i{font-style:normal;font-size:22px;width:48px;height:48px;border-radius:12px;background:rgba(91,124,255,.15);display:grid;place-items:center;flex:none}
+.perk p{font-weight:600}.perk small{color:var(--mut)}
+.svc{background:rgba(20,24,38,.4);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px}
+.box .ic{font-size:30px}.box h3{font-size:20px;margin-top:16px}.box p{color:var(--mut);font-size:14px;margin-top:8px}
+.box a.l{display:inline-block;margin-top:16px;color:var(--pri);font-weight:600;font-size:14px}
+.trade{margin-top:24px;border:1px solid rgba(91,124,255,.4);border-radius:24px;padding:30px;display:grid;gap:20px;align-items:center;background:radial-gradient(circle at 0 0,rgba(91,124,255,.25),transparent 60%)}
+.trade h3{font-size:26px;margin-top:6px}.trade p{color:var(--mut);margin-top:8px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-top:12px}
+details[open]{border-color:var(--pri)}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}details p{color:var(--mut);font-size:14px;margin-top:10px}
+.contact{background:var(--grad);border-radius:24px;padding:32px;display:grid;gap:24px;align-items:center}
+.contact ul{list-style:none;display:grid;gap:12px;font-size:14px}
+footer{border-top:1px solid var(--bd);padding:36px 0 110px;text-align:center}
+.pay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0}.pay span{border:1px solid var(--bd);border-radius:6px;padding:3px 12px;font-size:12px;color:var(--mut)}
+footer small{color:var(--mut);font-size:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:60;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500;transition:.3s;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--pri);margin-left:8px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;padding:6px}
+.bar a,.bar button{display:flex;flex-direction:column;align-items:center;font-size:11px;padding:6px;border-radius:12px;gap:2px}
+.bar span{font-size:18px}.bar .c{background:var(--pri);color:#fff}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--ok);display:none;place-items:center;font-size:26px}
+.ov{position:fixed;inset:0;z-index:70;display:none}.ov.on{display:block}
+.ov .bk{position:absolute;inset:0;background:rgba(5,7,12,.7);backdrop-filter:blur(4px)}
+.qv{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:24px 24px 0 0;display:grid}
+.qv .pimg{aspect-ratio:1;padding:40px}.qi{padding:24px;display:flex;flex-direction:column;gap:14px}
+.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;z-index:2;font-size:16px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.dl div{background:var(--sec);border-radius:12px;padding:10px}.dl small{display:block;font-size:11px;color:var(--mut)}.dl b{font-size:13px}
+.qi ul{list-style:none;color:var(--mut);font-size:14px;display:grid;gap:8px}
+.drawer{position:absolute;right:0;top:0;height:100%;width:100%;max-width:440px;background:var(--card);border-left:1px solid var(--bd);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.ov.on .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--bd)}
+.items{flex:1;overflow:auto;padding:20px;display:grid;gap:12px;align-content:start}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--sec);border-radius:12px;padding:12px}
+.it svg{width:56px;height:56px}.it p{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it small{color:var(--mut);font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd)}
+.cf{border-top:1px solid var(--bd);padding:20px;display:grid;gap:12px}
+.dopt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dopt button{padding:8px;border-radius:8px;border:1px solid var(--bd);font-size:12px;font-weight:500}.dopt button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tr{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}.tr.t{color:var(--fg);font-size:18px;font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+@media(min-width:640px){.cats{grid-template-columns:repeat(4,1fr)}.grid{gap:20px}.perks{grid-template-columns:repeat(2,1fr)}.tools{flex-direction:row;justify-content:space-between;align-items:flex-end}.search{width:320px}.pf b{font-size:17px}.ov{display:none}.ov.on{display:grid;place-items:center;padding:24px}.qv{position:relative;max-width:760px;width:100%;border-radius:24px;grid-template-columns:1fr 1fr}.qv .pimg{aspect-ratio:auto}}
+@media(min-width:1024px){nav.m{display:flex}.hg{grid-template-columns:1fr 1.1fr}.grid{grid-template-columns:repeat(4,1fr)}.perks{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}.trade{grid-template-columns:1.4fr 1fr}.contact{grid-template-columns:1.3fr 1fr}.bar{display:none}.fab{display:grid}footer{padding-bottom:40px}.toast{bottom:24px}}
+.three{margin-top:24px}
+.hide-s{display:none}@media(min-width:640px){.hide-s{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="home">
+<div class="top">Same day delivery in Kampala · Upcountry next day · Pay with MoMo, Airtel or cash on delivery</div>
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala" }, { name: "description", content: "Genuine phones, laptops, TVs and accessories with warranty. Same day delivery in Kampala, pay on delivery." }] }),
-  component: Index,
-});
+<header class="glass"><div class="wrap hrow">
+  <a href="#home" class="logo" aria-label="Uma Tech Solutions home"><i>U</i><span><b>UMA <span class="g">TECH</span></b><small>SOLUTIONS</small></span></a>
+  <nav class="m">
+    <button data-go="phones">Phones</button><button data-go="laptops">Laptops</button><button data-go="tvs">TVs</button><button data-go="accessories">Accessories</button><button data-go="deals">Deals</button>
+    <a href="#services">Repairs &amp; IT</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="sp">
+    <a class="btn b3 hide-s" style="padding:8px 16px;font-size:14px" data-wa="Hello Uma Tech" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <button class="cartb" id="openCart" aria-label="Cart">🛍<span id="cnt" hidden>0</span></button>
+  </div>
+</div></header>
 
-const BRANDS = ["Apple", "Samsung", "Tecno", "Infinix", "Xiaomi", "Itel", "Nokia", "HP", "Dell", "Lenovo"];
+<section class="hero"><div class="wrap hg">
+  <div>
+    <span class="tag glass">✨ Kampala's premium tech store</span>
+    <h1>Smart tech.<br><span class="g">Simple solutions.</span></h1>
+    <p class="lead">Genuine phones, laptops and TVs — brand new and UK used — with warranty, honest advice and same day delivery.</p>
+    <div class="row"><button class="btn b1" data-go="all">Shop now →</button><button class="btn b2" data-go="deals">View deals</button></div>
+    <div class="stats"><div><b>5k+</b><span>Happy customers</span></div><div><b>1 yr</b><span>Warranty on new</span></div><div><b>24h</b><span>Kampala delivery</span></div></div>
+  </div>
+  <div class="heroart" id="heroart" aria-label="Phone, laptop and earbuds"></div>
+</div></section>
 
-function Logo() {
-  return (
-    <a href="#home" className="flex items-center gap-3" aria-label="Uma Tech Solutions home">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-gradient shadow-glow">
-        <svg viewBox="0 0 48 48" className="h-7 w-7"><path d="M14 13v13a10 10 0 0020 0V13" fill="none" className="stroke-primary-foreground" strokeWidth="6" strokeLinecap="round" /><path d="M24 9v17" className="stroke-brand-red" strokeWidth="5" strokeLinecap="round" /></svg>
-      </span>
-      <span className="leading-none">
-        <b className="font-display text-lg font-extrabold tracking-wide">UMA <span className="text-gradient">TECH</span></b>
-        <span className="mt-1 block text-[9px] font-bold tracking-[0.35em] text-muted-foreground">SOLUTIONS</span>
-      </span>
-    </a>
-  );
-}
+<section class="wrap">
+  <h2>Shop by category</h2>
+  <div class="cats">
+    <button class="cat" data-go="phones"><span class="ic">📱</span><p>Phones</p><small>iPhone, Samsung, Tecno…</small></button>
+    <button class="cat" data-go="laptops"><span class="ic">💻</span><p>Laptops</p><small>MacBook, HP, Dell</small></button>
+    <button class="cat" data-go="tvs"><span class="ic">📺</span><p>Smart TVs</p><small>4K &amp; LED</small></button>
+    <button class="cat" data-go="accessories"><span class="ic">🎧</span><p>Accessories</p><small>Earbuds, chargers</small></button>
+  </div>
+</section>
 
-function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: () => void; onView: () => void; liked: boolean; onLike: () => void }) {
-  const off = p.old ? Math.round(100 - (p.price / p.old) * 100) : 0;
-  return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow">
-      <div className="relative grid aspect-[4/3] place-items-center bg-[radial-gradient(circle_at_50%_30%,var(--secondary),var(--card))] p-6">
-        <div className="h-full w-full transition duration-500 group-hover:scale-105"><DeviceArt cat={p.cat} /></div>
-        <span className="absolute left-3 top-3 rounded-full glass px-2.5 py-1 text-[11px] font-semibold">{p.cond}</span>
-        <div className="absolute bottom-3 right-3 flex gap-2">
-          <button onClick={onLike} aria-label={`Save ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Heart className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} /></button>
-          <button onClick={onView} aria-label={`Quick view ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Eye className="h-4 w-4" /></button>
-        </div>
-        {off > 0 && <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground">-{off}%</span>}
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">{p.cat}</p>
-        <h3 className="min-w-0 truncate text-base font-semibold">{p.name}</h3>
-        <div className="flex flex-wrap gap-1.5">
-          {[p.ram, p.storage, p.warranty + " warranty"].filter((x) => !x.startsWith("–")).map((x) => (
-            <span key={x} className="rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground">{x}</span>
-          ))}
-        </div>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <div className="min-w-0">
-            <p className="font-display text-sm font-bold sm:text-lg">{fmt(p.price)}</p>
-            {p.old && <p className="text-xs text-muted-foreground line-through">{fmt(p.old)}</p>}
-          </div>
-          <button onClick={onAdd} aria-label={`Add ${p.name} to cart`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110"><Plus className="h-5 w-5" /></button>
-        </div>
-      </div>
-    </article>
-  );
-}
+<section class="wrap" id="shop" style="scroll-margin-top:80px;padding-top:16px">
+  <div class="tools">
+    <div><h2>Featured products</h2><p style="color:var(--mut);margin-top:6px">Hand-picked, tested and ready to deliver.</p></div>
+    <label class="search">🔍<input id="q" placeholder="Search phones, laptops, TVs…"></label>
+  </div>
+  <div class="frow"><div class="chips" id="chips"></div>
+    <select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low</option><option value="high">Price: high</option></select></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="none" hidden>No products found.</p>
+</section>
 
-function Index() {
-  const [cart, setCart] = useState<Record<string, number>>({});
-  const [open, setOpen] = useState(false);
-  const [filter, setFilter] = useState("all");
-  const [q, setQ] = useState("");
-  const [delivery, setDelivery] = useState<"kampala" | "upcountry" | "pickup">("kampala");
-  const [toast, setToast] = useState("");
-  const [view, setView] = useState<Product | null>(null);
-  const [liked, setLiked] = useState<string[]>([]);
-  const [sort, setSort] = useState("featured");
-  const like = (id: string) => setLiked((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
+<section class="wrap" style="padding-top:0"><div class="perks">
+  <div class="perk"><i>🚚</i><div><p>Same day delivery</p><small>Across Kampala</small></div></div>
+  <div class="perk"><i>🛡</i><div><p>Warranty</p><small>On every item</small></div></div>
+  <div class="perk"><i>✨</i><div><p>100% genuine</p><small>New &amp; UK used</small></div></div>
+  <div class="perk"><i>👛</i><div><p>Pay on delivery</p><small>MoMo, Airtel, card</small></div></div>
+</div></section>
 
-  useEffect(() => { try { setCart(JSON.parse(localStorage.getItem("uma_cart") || "{}")); } catch { /* ignore */ } }, []);
-  useEffect(() => { try { localStorage.setItem("uma_cart", JSON.stringify(cart)); } catch { /* ignore */ } }, [cart]);
+<section class="svc" id="services" style="scroll-margin-top:80px"><div class="wrap">
+  <p style="color:var(--acc);font-weight:600;font-size:14px">Repairs &amp; IT</p>
+  <h2 style="margin-top:6px">Fixed fast. Done right.</h2>
+  <div class="three" id="svc"></div>
+</div></section>
 
-  const add = (p: Product) => { setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 })); setToast(p.name); setTimeout(() => setToast(""), 1800); };
-  const chg = (id: string, d: number) => setCart((c) => { const n = { ...c, [id]: (c[id] ?? 0) + d }; if ((n[id] ?? 0) <= 0) delete n[id]; return n; });
-  const count = Object.values(cart).reduce((a, b) => a + b, 0);
-  const { sub, fee, total } = cartTotal(cart, delivery);
+<section class="wrap">
+  <p style="color:var(--pri);font-weight:600;font-size:14px">How it works</p>
+  <h2 style="margin-top:6px">Your new device in 3 easy steps</h2>
+  <div class="three">
+    <div class="box"><span class="ic">🔎</span><h3>1. Pick your device</h3><p>Browse, compare and save your favourites.</p></div>
+    <div class="box"><span class="ic">💬</span><h3>2. Order on WhatsApp</h3><p>We confirm stock and price in minutes.</p></div>
+    <div class="box"><span class="ic">💳</span><h3>3. Pay on delivery</h3><p>Check it works, then pay with MoMo, Airtel or cash.</p></div>
+  </div>
+  <div class="trade"><div><span style="color:var(--gold);font-weight:600;font-size:14px">🔄 Trade-in</span><h3>Swap your old phone for a better one</h3><p>Bring your old phone or laptop and pay only the difference. Get a free valuation on WhatsApp.</p></div>
+  <a class="btn b1" data-wa="Hello Uma Tech, I'd like a trade-in valuation for my device" target="_blank" rel="noopener">Get my valuation →</a></div>
+</section>
 
-  const list = useMemo(() => PRODUCTS.filter((p) => {
-    if (q && !p.name.toLowerCase().includes(q.toLowerCase())) return false;
-    if (filter === "phones") return PHONE_CATS.includes(p.cat);
-    if (filter === "deals") return !!p.old;
-    if (filter === "saved") return liked.includes(p.id);
-    return filter === "all" || p.cat === filter;
-  }).sort((a, b) => sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0), [filter, q, sort, liked]);
+<section class="wrap">
+  <h2>Loved by Kampala</h2>
+  <div class="three">
+    <figure class="box"><div style="color:var(--gold)">★★★★★</div><blockquote style="font-size:18px;margin-top:14px">“Fast delivery and the phone was exactly as described.”</blockquote><figcaption style="color:var(--mut);font-size:14px;margin-top:14px">Sample customer, Ntinda</figcaption></figure>
+    <figure class="box"><div style="color:var(--gold)">★★★★★</div><blockquote style="font-size:18px;margin-top:14px">“Fixed my laptop screen the same day. Great service.”</blockquote><figcaption style="color:var(--mut);font-size:14px;margin-top:14px">Sample customer, Kololo</figcaption></figure>
+    <figure class="box"><div style="color:var(--gold)">★★★★★</div><blockquote style="font-size:18px;margin-top:14px">“Fair prices and honest advice. I will buy again.”</blockquote><figcaption style="color:var(--mut);font-size:14px;margin-top:14px">Sample customer, Makindye</figcaption></figure>
+  </div>
+</section>
 
-  const order = () => {
-    const lines = Object.entries(cart).map(([id, n]) => { const p = PRODUCTS.find((x) => x.id === id); return p ? `• ${p.name} x${n} – ${fmt(p.price * n)}` : ""; });
-    return `Hello Uma Tech, I'd like to order:\n${lines.join("\n")}\nDelivery: ${delivery} (${fmt(fee)})\nTotal: ${fmt(total)}`;
-  };
-  const goShop = (f: string) => { setFilter(f); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); };
+<section class="wrap" style="max-width:760px">
+  <h2 style="text-align:center">Questions? Answered.</h2>
+  <details><summary>Are your phones genuine? <span>⌄</span></summary><p>Yes. Every device is tested and certified before sale, both brand new and UK used.</p></details>
+  <details><summary>What does UK used mean? <span>⌄</span></summary><p>Clean, lightly used devices imported from the UK, fully checked and covered by our warranty.</p></details>
+  <details><summary>How does delivery work? <span>⌄</span></summary><p>Same day in Kampala and next day upcountry. Or pick up from our shop for free.</p></details>
+  <details><summary>How can I pay? <span>⌄</span></summary><p>MTN MoMo, Airtel Money, card or cash — you pay when your device arrives.</p></details>
+</section>
 
-  return (
-    <div id="home" className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="bg-brand-gradient px-4 py-2 text-center text-xs font-medium text-primary-foreground">Same day delivery in Kampala · Upcountry next day · Pay with MoMo, Airtel or cash on delivery</div>
+<section class="wrap" id="contact" style="scroll-margin-top:80px"><div class="contact">
+  <div><h2>Visit or chat with us today</h2><p style="opacity:.85;margin-top:10px">Ask for the latest prices, trade-ins and stock — we reply fast on WhatsApp.</p>
+    <a class="btn" style="background:var(--bg);margin-top:22px" data-wa="Hello Uma Tech" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+  <ul><li id="s-addr"></li><li id="s-hours"></li><li id="s-phone"></li></ul>
+</div></section>
 
-      <header className="sticky top-0 z-40 border-b border-border glass">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Logo />
-          <nav className="ml-8 hidden gap-6 text-sm text-muted-foreground lg:flex">
-            {([["Phones", "phones"], ["Laptops", "laptops"], ["TVs", "tvs"], ["Accessories", "accessories"], ["Deals", "deals"]] as const).map(([l, f]) => (
-              <button key={f} onClick={() => goShop(f)} className="transition hover:text-foreground">{l}</button>
-            ))}
-            <a href="#services" className="transition hover:text-foreground">Repairs & IT</a>
-            <a href="#contact" className="transition hover:text-foreground">Contact</a>
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener" className="hidden items-center gap-2 rounded-full bg-success px-4 py-2 text-sm font-semibold text-background sm:flex"><MessageCircle className="h-4 w-4" />WhatsApp</a>
-            <button onClick={() => setOpen(true)} aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary">
-              <ShoppingBag className="h-5 w-5" />
-              {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-foreground">{count}</span>}
-            </button>
-          </div>
-        </div>
-      </header>
+<footer><div class="wrap">
+  <a href="#home" class="logo" style="justify-content:center"><i>U</i><span style="text-align:left"><b>UMA <span class="g">TECH</span></b><small>SOLUTIONS</small></span></a>
+  <div class="pay"><span>MTN MoMo</span><span>Airtel Money</span><span>VISA</span><span>Mastercard</span><span>Cash on Delivery</span></div>
+  <small>© Uma Tech Solutions · Kampala, Uganda · All rights reserved</small>
+</div></footer>
 
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[calc(100svh-6.5rem)] items-center">
-        <div className="absolute inset-0 -z-10 grid-bg opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-        <div className="absolute -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-primary/30 blur-3xl" />
-        <div className="absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.15fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium"><Sparkles className="h-3.5 w-3.5 text-gold" />Kampala's premium tech store</span>
-            <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">Smart tech.<br /><span className="text-gradient">Simple solutions.</span></h1>
-            <p className="mt-5 max-w-lg text-base text-muted-foreground sm:text-lg">Genuine phones, laptops and TVs — brand new and UK used — with warranty, honest advice and same day delivery.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => goShop("all")} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">Shop now <ArrowRight className="h-4 w-4" /></button>
-              <button onClick={() => goShop("deals")} className="rounded-full border border-border bg-secondary px-6 py-3 font-semibold transition hover:border-primary">View deals</button>
-            </div>
-            <div className="mt-10 flex gap-8">
-              {[["5k+", "Happy customers"], ["1 yr", "Warranty on new"], ["24h", "Kampala delivery"]].map(([a, b]) => (
-                <div key={b}><p className="font-display text-2xl font-bold">{a}</p><p className="text-xs text-muted-foreground">{b}</p></div>
-              ))}
-            </div>
-          </div>
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-glow">
-              <img src={hero} alt="Premium smartphone, laptop and earbuds" width={1600} height={1008} className="h-full w-full object-cover" />
-            </div>
-            <div className="absolute -bottom-5 left-4 flex animate-floaty items-center gap-3 rounded-2xl glass p-3 sm:left-8">
-              <ShieldCheck className="h-8 w-8 text-success" /><div><p className="text-sm font-semibold">100% genuine</p><p className="text-xs text-muted-foreground">Tested & certified</p></div>
-            </div>
-            <div className="absolute -top-4 right-4 hidden animate-floaty items-center gap-2 rounded-2xl glass p-3 [animation-delay:1.5s] sm:flex">
-              <Star className="h-5 w-5 fill-gold text-gold" /><p className="text-sm font-semibold">4.9 rating</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<div class="toast glass" id="toast" role="status"></div>
+<a class="fab" data-wa="Hello Uma Tech" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<nav class="bar glass" aria-label="Quick menu">
+  <a href="#home"><span>🏠</span>Home</a><button data-go="all"><span>▦</span>Shop</button>
+  <a data-wa="Hello Uma Tech" target="_blank" rel="noopener" style="color:var(--ok)"><span>💬</span>WhatsApp</a>
+  <button class="c" id="openCart2"><span>🛍</span><em style="font-style:normal" id="cnt2">Cart</em></button>
+</nav>
 
-      {/* Brands marquee */}
-      <div className="border-y border-border bg-card/50 py-5">
-        <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-          <div className="flex w-max animate-marquee gap-14">
-            {[...BRANDS, ...BRANDS].map((b, i) => <span key={i} className="font-display text-lg font-semibold text-muted-foreground">{b}</span>)}
-          </div>
-        </div>
-      </div>
-
-      {/* Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">Shop by category</h2>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[[Smartphone, "Phones", "phones", "iPhone, Samsung, Tecno…"], [Laptop, "Laptops", "laptops", "MacBook, HP, Dell"], [Tv, "Smart TVs", "tvs", "4K & LED"], [Headphones, "Accessories", "accessories", "Earbuds, chargers"]].map(([Icon, t, f, d]) => {
-            const I = Icon as typeof Smartphone;
-            return (
-              <button key={f as string} onClick={() => goShop(f as string)} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 text-left transition hover:-translate-y-1 hover:border-primary/50 sm:p-6">
-                <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/20 blur-2xl transition group-hover:bg-primary/40" />
-                <I className="h-8 w-8 text-primary" />
-                <p className="mt-6 font-display text-lg font-semibold">{t as string}</p>
-                <p className="text-xs text-muted-foreground">{d as string}</p>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Shop */}
-      <section id="shop" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-16 sm:px-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div><h2 className="text-3xl font-bold sm:text-4xl">Featured products</h2><p className="mt-2 text-muted-foreground">Hand-picked, tested and ready to deliver.</p></div>
-          <label className="flex w-full items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2.5 focus-within:border-primary md:w-80">
-            <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search phones, laptops, TVs…" className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
-          </label>
-        </div>
-        <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <div className="flex gap-2 overflow-x-auto pb-2">
-          {[...FILTERS, ["saved", `Saved (${liked.length})`] as [string, string]].map(([f, l]) => (
-            <button key={f} onClick={() => setFilter(f)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-muted-foreground hover:text-foreground"}`}>{l}</button>
-          ))}
-        </div>
-          <label className="relative shrink-0"><span className="sr-only">Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className="appearance-none rounded-full border border-border bg-secondary py-2 pl-4 pr-9 text-sm outline-hidden focus:border-primary">
-              <option value="featured">Featured</option><option value="low">Price: low</option><option value="high">Price: high</option>
-            </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          </label>
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {list.map((p) => <ProductCard key={p.id} p={p} onAdd={() => add(p)} onView={() => setView(p)} liked={liked.includes(p.id)} onLike={() => like(p.id)} />)}
-        </div>
-        {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products found.</p>}
-      </section>
-
-      {/* Perks */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <div className="grid gap-4 rounded-3xl border border-border bg-card p-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[[Truck, "Same day delivery", "Across Kampala"], [ShieldCheck, "Warranty", "On every item"], [Sparkles, "100% genuine", "New & UK used"], [Wallet, "Pay on delivery", "MoMo, Airtel, card"]].map(([Icon, t, d]) => {
-            const I = Icon as typeof Truck;
-            return (<div key={t as string} className="flex items-center gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15"><I className="h-6 w-6 text-primary" /></span><div className="min-w-0"><p className="font-semibold">{t as string}</p><p className="text-sm text-muted-foreground">{d as string}</p></div></div>);
-          })}
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="relative scroll-mt-20 overflow-hidden border-y border-border bg-card/40 py-16">
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Repairs & IT</p>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Fixed fast. Done right.</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[[Smartphone, "Phone repairs", "Screens, batteries, charging ports — most fixed same day."], [Wrench, "Laptop & IT support", "Upgrades, software, networks and office setup."], [Cctv, "CCTV installation", "Home and business security cameras, installed and configured."]].map(([Icon, t, d]) => {
-              const I = Icon as typeof Wrench;
-              return (
-                <div key={t as string} className="rounded-2xl border border-border glass p-6 transition hover:border-accent/50">
-                  <I className="h-8 w-8 text-accent" /><h3 className="mt-5 text-xl font-semibold">{t as string}</h3><p className="mt-2 text-sm text-muted-foreground">{d as string}</p>
-                  <a href={waLink(`Hello Uma Tech, I'd like to book: ${t}`)} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">Book on WhatsApp <ArrowRight className="h-4 w-4" /></a>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works + trade-in */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">How it works</p>
-        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Your new device in 3 easy steps</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[[Grid3x3, "1. Pick your device", "Browse, compare and save your favourites."], [MessageCircle, "2. Order on WhatsApp", "We confirm stock and price in minutes."], [CreditCard, "3. Pay on delivery", "Check it works, then pay with MoMo, Airtel or cash."]].map(([Icon, t, d]) => { const I = Icon as typeof Truck; return (
-            <div key={t as string} className="relative overflow-hidden rounded-2xl border border-border bg-card p-6"><span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow"><I className="h-6 w-6 text-primary-foreground" /></span><h3 className="mt-5 text-xl font-semibold">{t as string}</h3><p className="mt-2 text-sm text-muted-foreground">{d as string}</p></div>); })}
-        </div>
-        <div className="mt-6 grid gap-6 overflow-hidden rounded-3xl border border-primary/30 bg-[radial-gradient(circle_at_0%_0%,color-mix(in_oklab,var(--primary)_25%,transparent),transparent_60%)] p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div><span className="inline-flex items-center gap-2 text-sm font-semibold text-gold"><RefreshCw className="h-4 w-4" />Trade-in</span><h3 className="mt-2 text-2xl font-bold sm:text-3xl">Swap your old phone for a better one</h3><p className="mt-2 text-muted-foreground">Bring your old phone or laptop and pay only the difference. Get a free valuation on WhatsApp.</p></div>
-          <a href={waLink("Hello Uma Tech, I'd like a trade-in valuation for my device")} target="_blank" rel="noopener" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">Get my valuation <ArrowRight className="h-4 w-4" /></a>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">Loved by Kampala</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[["Fast delivery and the phone was exactly as described.", "Sample customer, Ntinda"], ["Fixed my laptop screen the same day. Great service.", "Sample customer, Kololo"], ["Fair prices and honest advice. I will buy again.", "Sample customer, Makindye"]].map(([t, n]) => (
-            <figure key={n} className="rounded-2xl border border-border bg-card p-6">
-              <div className="flex gap-1">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-gold text-gold" />)}</div>
-              <blockquote className="mt-4 text-lg">“{t}”</blockquote><figcaption className="mt-4 text-sm text-muted-foreground">{n}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-        <h2 className="text-center text-3xl font-bold sm:text-4xl">Questions? Answered.</h2>
-        <div className="mt-8 space-y-3">
-          {[["Are your phones genuine?", "Yes. Every device is tested and certified before sale, both brand new and UK used."], ["What does UK used mean?", "Clean, lightly used devices imported from the UK, fully checked and covered by our warranty."], ["How does delivery work?", "Same day in Kampala and next day upcountry. Or pick up from our shop for free."], ["How can I pay?", "MTN MoMo, Airtel Money, card or cash — you pay when your device arrives."]].map(([qq, a]) => (
-            <details key={qq} className="group rounded-2xl border border-border bg-card p-5 open:border-primary/50">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">{qq}<ChevronDown className="h-5 w-5 shrink-0 transition group-open:rotate-180" /></summary>
-              <p className="mt-3 text-sm text-muted-foreground">{a}</p>
-            </details>))}
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-16 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-gradient p-8 text-primary-foreground sm:p-12">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent/40 blur-3xl" />
-          <div className="relative grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
-            <div><h2 className="text-3xl font-bold sm:text-4xl">Visit or chat with us today</h2><p className="mt-3 opacity-80">Ask for the latest prices, trade-ins and stock — we reply fast on WhatsApp.</p>
-              <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 font-semibold text-foreground transition hover:scale-[1.03]"><MessageCircle className="h-5 w-5 text-success" />Chat on WhatsApp</a></div>
-            <ul className="space-y-3 text-sm">
-              <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0" />{SHOP.addr}</li>
-              <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0" />{SHOP.hours}</li>
-              <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0" />{SHOP.phone}</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-border pb-28 pt-10 lg:pb-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 text-center sm:px-6">
-          <Logo />
-          <div className="flex flex-wrap justify-center gap-2">{["MTN MoMo", "Airtel Money", "VISA", "Mastercard", "Cash on Delivery"].map((x) => <span key={x} className="rounded-md border border-border px-3 py-1 text-xs text-muted-foreground">{x}</span>)}</div>
-          <p className="text-xs text-muted-foreground">© Uma Tech Solutions · Kampala, Uganda · All rights reserved</p>
-        </div>
-      </footer>
-
-      {/* Toast */}
-      <div role="status" className={`fixed bottom-24 left-1/2 lg:bottom-6 z-50 -translate-x-1/2 w-max max-w-[92vw] truncate rounded-full glass px-5 py-3 text-sm font-medium shadow-glow transition ${toast ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>✓ {toast} added <button onClick={() => setOpen(true)} className="ml-2 text-primary">View cart</button></div>
-
-      {/* Floating WhatsApp (desktop) */}
-      <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-success text-background shadow-glow transition hover:scale-110 lg:grid"><MessageCircle className="h-7 w-7" /></a>
-
-      {/* Mobile bottom bar */}
-      <nav aria-label="Quick menu" className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 rounded-2xl border border-border glass p-1.5 lg:hidden">
-        <a href="#home" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px]"><Home className="h-5 w-5" />Home</a>
-        <button onClick={() => goShop("all")} className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px]"><Grid3x3 className="h-5 w-5" />Shop</button>
-        <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-success"><MessageCircle className="h-5 w-5" />WhatsApp</a>
-        <button onClick={() => setOpen(true)} className="relative flex flex-col items-center gap-0.5 rounded-xl bg-primary py-1.5 text-[11px] text-primary-foreground"><ShoppingBag className="h-5 w-5" />Cart{count > 0 && ` (${count})`}</button>
-      </nav>
-
-      {/* Quick view */}
-      {view && (
-        <div className="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6">
-          <div onClick={() => setView(null)} className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
-          <div role="dialog" aria-label={view.name} className="relative grid max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-border bg-card sm:grid-cols-2 sm:rounded-3xl">
-            <button onClick={() => setView(null)} aria-label="Close" className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass"><X className="h-4 w-4" /></button>
-            <div className="grid aspect-square place-items-center bg-[radial-gradient(circle_at_50%_30%,var(--secondary),var(--card))] p-10"><DeviceArt cat={view.cat} /></div>
-            <div className="flex flex-col gap-4 p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">{view.cat} · {view.cond}</p>
-              <h3 className="text-2xl font-bold">{view.name}</h3>
-              <div><p className="font-display text-2xl font-bold">{fmt(view.price)}</p>{view.old && <p className="text-sm text-muted-foreground line-through">{fmt(view.old)}</p>}</div>
-              <dl className="grid grid-cols-3 gap-2 text-center">{[["RAM", view.ram], ["Storage", view.storage], ["Warranty", view.warranty]].map(([k, v]) => <div key={k} className="rounded-xl bg-secondary p-3"><dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="text-sm font-semibold">{v}</dd></div>)}</dl>
-              <ul className="space-y-2 text-sm text-muted-foreground">{["Tested & certified genuine", "Same day Kampala delivery", "Pay on delivery"].map((x) => <li key={x} className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-success" />{x}</li>)}</ul>
-              <div className="mt-auto grid gap-2 sm:grid-cols-2">
-                <button onClick={() => { add(view); setView(null); }} className="rounded-full bg-primary py-3 font-semibold text-primary-foreground shadow-glow">Add to cart</button>
-                <a href={waLink(`Hello Uma Tech, is the ${view.name} (${fmt(view.price)}) available?`)} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-success py-3 font-semibold text-background"><MessageCircle className="h-4 w-4 shrink-0" />WhatsApp</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Cart drawer */}
-      <div className={`fixed inset-0 z-50 transition ${open ? "" : "pointer-events-none"}`}>
-        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-background/70 backdrop-blur-sm transition ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside aria-label="Your cart" className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-border bg-card transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
-          <div className="flex items-center justify-between border-b border-border p-5"><h2 className="text-xl font-bold">Your cart</h2><button onClick={() => setOpen(false)} aria-label="Close cart"><X className="h-5 w-5" /></button></div>
-          <div className="flex-1 space-y-3 overflow-y-auto p-5">
-            {count === 0 && <p className="py-10 text-center text-muted-foreground">Your cart is empty.</p>}
-            {Object.entries(cart).map(([id, n]) => { const p = PRODUCTS.find((x) => x.id === id); if (!p) return null; return (
-              <div key={id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-secondary p-3">
-                <div className="h-14 w-14"><DeviceArt cat={p.cat} /></div>
-                <div className="min-w-0"><p className="truncate text-sm font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{fmt(p.price)}</p></div>
-                <div className="flex items-center gap-2"><button onClick={() => chg(id, -1)} aria-label="Decrease" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Minus className="h-3 w-3" /></button><span className="w-4 text-center text-sm">{n}</span><button onClick={() => chg(id, 1)} aria-label="Increase" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Plus className="h-3 w-3" /></button></div>
-              </div>); })}
-          </div>
-          {count > 0 && (
-            <div className="space-y-3 border-t border-border p-5">
-              <div className="grid grid-cols-3 gap-2">{([["kampala", "Kampala"], ["upcountry", "Upcountry"], ["pickup", "Pickup"]] as const).map(([v, l]) => (
-                <button key={v} onClick={() => setDelivery(v)} className={`rounded-lg px-2 py-2 text-xs font-medium ${delivery === v ? "bg-primary text-primary-foreground" : "border border-border"}`}>{l}</button>))}</div>
-              <div className="flex justify-between text-sm text-muted-foreground"><span>Subtotal</span><span>{fmt(sub)}</span></div>
-              <div className="flex justify-between text-sm text-muted-foreground"><span>Delivery</span><span>{fmt(fee)}</span></div>
-              <div className="flex justify-between font-display text-lg font-bold"><span>Total</span><span>{fmt(total)}</span></div>
-              <a href={waLink(order())} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-success py-3 font-semibold text-background"><MessageCircle className="h-5 w-5" />Order on WhatsApp</a>
-            </div>
-          )}
-        </aside>
-      </div>
+<div class="ov" id="qvov"><div class="bk" data-close="qvov"></div><div class="qv" role="dialog" id="qv"></div></div>
+<div class="ov" id="cartov"><div class="bk" data-close="cartov"></div>
+  <aside class="drawer" aria-label="Your cart">
+    <div class="dh"><h2 style="font-size:20px">Your cart</h2><button data-close="cartov" aria-label="Close cart">✕</button></div>
+    <div class="items" id="items"></div>
+    <div class="cf" id="cf" hidden>
+      <div class="dopt" id="dopt"></div>
+      <div class="tr"><span>Subtotal</span><span id="sub"></span></div>
+      <div class="tr"><span>Delivery</span><span id="fee"></span></div>
+      <div class="tr t"><span>Total</span><span id="tot"></span></div>
+      <a class="btn b3" id="order" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
     </div>
-  );
+  </aside>
+</div>
+
+<script>
+/* ========= EDIT THESE ========= */
+var SHOP={wa:"256700000000",addr:"Kampala Road, Kampala, Uganda",hours:"Mon–Sat 8:00am – 7:00pm",phone:"+256 700 000 000"};
+var FEES={kampala:10000,upcountry:25000,pickup:0};
+var PRODUCTS=[
+ {id:"p1",name:"iPhone 14 Pro 256GB",cat:"phones",cond:"UK Used",price:3200000,old:3600000,ram:"6GB",storage:"256GB",warranty:"6 months"},
+ {id:"p2",name:"iPhone 13 128GB",cat:"phones",cond:"UK Used",price:2100000,old:2400000,ram:"4GB",storage:"128GB",warranty:"6 months"},
+ {id:"p3",name:"Samsung Galaxy S23",cat:"phones",cond:"Brand New",price:2900000,old:null,ram:"8GB",storage:"256GB",warranty:"1 year"},
+ {id:"p4",name:"Tecno Camon 30",cat:"phones",cond:"Brand New",price:850000,old:950000,ram:"8GB",storage:"256GB",warranty:"1 year"},
+ {id:"p5",name:"Infinix Hot 40 Pro",cat:"phones",cond:"Brand New",price:620000,old:null,ram:"8GB",storage:"128GB",warranty:"1 year"},
+ {id:"p6",name:"MacBook Air M1",cat:"laptops",cond:"UK Used",price:2800000,old:3100000,ram:"8GB",storage:"256GB",warranty:"6 months"},
+ {id:"p7",name:"HP EliteBook 840 G5",cat:"laptops",cond:"UK Used",price:1350000,old:null,ram:"16GB",storage:"512GB",warranty:"6 months"},
+ {id:"p8",name:"Dell Latitude 7490",cat:"laptops",cond:"UK Used",price:1250000,old:1400000,ram:"8GB",storage:"256GB",warranty:"6 months"},
+ {id:"p9",name:"Samsung 55\" 4K Smart TV",cat:"tvs",cond:"Brand New",price:1950000,old:2200000,ram:"–",storage:"–",warranty:"1 year"},
+ {id:"p10",name:"Hisense 43\" Smart LED",cat:"tvs",cond:"Brand New",price:980000,old:null,ram:"–",storage:"–",warranty:"1 year"},
+ {id:"p11",name:"AirPods Pro 2",cat:"accessories",cond:"Brand New",price:650000,old:720000,ram:"–",storage:"–",warranty:"6 months"},
+ {id:"p12",name:"Fast Charger 65W",cat:"accessories",cond:"Brand New",price:90000,old:null,ram:"–",storage:"–",warranty:"3 months"}
+];
+/* ============================== */
+var FILTERS=[["all","All"],["phones","Phones"],["laptops","Laptops"],["tvs","TVs"],["accessories","Accessories"],["deals","Deals"]];
+var S={cart:{},filter:"all",q:"",sort:"featured",del:"kampala",liked:[]};
+var $=function(s,r){return(r||document).querySelector(s)};
+var fmt=function(n){return"UGX "+Number(n).toLocaleString("en-US")};
+var wa=function(t){return"https://wa.me/"+SHOP.wa+"?text="+encodeURIComponent(t)};
+var byId=function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]};
+
+/* Device art (inline SVG, no image files needed) */
+function art(cat){
+ var s='stroke="#5b7cff" stroke-width="3" fill="#1c2133"';
+ if(cat==="laptops")return'<svg viewBox="0 0 120 90"><rect x="22" y="14" width="76" height="48" rx="5" '+s+'/><rect x="28" y="20" width="64" height="36" rx="2" fill="#27305a"/><path d="M8 68h104l-8 10H16z" fill="#2a3047" stroke="#ff4d5e" stroke-width="2"/></svg>';
+ if(cat==="tvs")return'<svg viewBox="0 0 120 90"><rect x="8" y="14" width="104" height="58" rx="5" '+s+'/><rect x="14" y="20" width="92" height="46" rx="2" fill="#27305a"/><path d="M48 80h24M60 72v8" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/></svg>';
+ if(cat==="accessories")return'<svg viewBox="0 0 120 90"><path d="M26 56V44a34 34 0 0168 0v12" fill="none" stroke="#5b7cff" stroke-width="5" stroke-linecap="round"/><rect x="18" y="50" width="16" height="26" rx="7" fill="#ff4d5e"/><rect x="86" y="50" width="16" height="26" rx="7" fill="#ff4d5e"/></svg>';
+ return'<svg viewBox="0 0 70 110"><rect x="10" y="6" width="50" height="98" rx="10" '+s+'/><rect x="16" y="16" width="38" height="78" rx="4" fill="#27305a"/><rect x="28" y="9" width="14" height="3" rx="1.5" fill="#ff4d5e"/></svg>';
 }
+
+function save(){try{localStorage.setItem("uma_cart",JSON.stringify(S.cart))}catch(e){}}
+function load(){try{S.cart=JSON.parse(localStorage.getItem("uma_cart")||"{}")||{}}catch(e){S.cart={}}}
+function totals(){var sub=0;for(var id in S.cart){var p=byId(id);if(p)sub+=p.price*S.cart[id]}var fee=sub>0?FEES[S.del]:0;return{sub:sub,fee:fee,total:sub+fee}}
+function count(){var n=0;for(var id in S.cart)n+=S.cart[id];return n}
+
+function renderChips(){
+ var h=FILTERS.concat([["saved","Saved ("+S.liked.length+")"]]).map(function(f){return'<button class="chip'+(S.filter===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("");
+ $("#chips").innerHTML=h;
+}
+function renderGrid(){
+ var q=S.q.toLowerCase();
+ var list=PRODUCTS.filter(function(p){
+  if(q&&p.name.toLowerCase().indexOf(q)<0)return false;
+  if(S.filter==="deals")return!!p.old;
+  if(S.filter==="saved")return S.liked.indexOf(p.id)>-1;
+  return S.filter==="all"||p.cat===S.filter;
+ });
+ if(S.sort==="low")list.sort(function(a,b){return a.price-b.price});
+ if(S.sort==="high")list.sort(function(a,b){return b.price-a.price});
+ $("#grid").innerHTML=list.map(function(p){
+  var off=p.old?Math.round(100-p.price/p.old*100):0;
+  var sp=[p.ram,p.storage,p.warranty+" warranty"].filter(function(x){return x.charAt(0)!=="–"}).map(function(x){return"<span>"+x+"</span>"}).join("");
+  return'<article class="pc"><div class="pimg">'+art(p.cat)+'<span class="badge glass">'+p.cond+'</span>'+(off>0?'<span class="off">-'+off+'%</span>':'')+
+   '<div class="acts"><button class="glass" data-like="'+p.id+'" aria-label="Save">'+(S.liked.indexOf(p.id)>-1?"❤️":"♡")+'</button><button class="glass" data-view="'+p.id+'" aria-label="Quick view">👁</button></div></div>'+
+   '<div class="pb"><p class="cn">'+p.cat+'</p><h3>'+p.name+'</h3><div class="specs">'+sp+'</div>'+
+   '<div class="pf"><div><b>'+fmt(p.price)+'</b>'+(p.old?'<s>'+fmt(p.old)+'</s>':'')+'</div><button class="add" data-add="'+p.id+'" aria-label="Add to cart">+</button></div></div></article>';
+ }).join("");
+ $("#none").hidden=list.length>0;
+}
+function renderCart(){
+ var n=count();
+ var c=$("#cnt");c.textContent=n;c.hidden=n===0;
+ $("#cnt2").textContent="Cart"+(n?" ("+n+")":"");
+ var h="";
+ Object.keys(S.cart).forEach(function(id){var p=byId(id);if(!p)return;
+  h+='<div class="it">'+art(p.cat)+'<div style="min-width:0"><p>'+p.name+'</p><small>'+fmt(p.price)+'</small></div><div class="qty"><button data-chg="'+id+'" data-d="-1" aria-label="Decrease">−</button><span>'+S.cart[id]+'</span><button data-chg="'+id+'" data-d="1" aria-label="Increase">+</button></div></div>';
+ });
+ $("#items").innerHTML=h||'<p class="empty">Your cart is empty.</p>';
+ $("#cf").hidden=n===0;
+ var t=totals();
+ $("#sub").textContent=fmt(t.sub);$("#fee").textContent=fmt(t.fee);$("#tot").textContent=fmt(t.total);
+ $("#dopt").innerHTML=[["kampala","Kampala"],["upcountry","Upcountry"],["pickup","Pickup"]].map(function(d){return'<button data-del="'+d[0]+'" class="'+(S.del===d[0]?"on":"")+'">'+d[1]+'</button>'}).join("");
+ var lines=Object.keys(S.cart).map(function(id){var p=byId(id);return p?"• "+p.name+" x"+S.cart[id]+" – "+fmt(p.price*S.cart[id]):""}).join("\n");
+ $("#order").href=wa("Hello Uma Tech, I'd like to order:\n"+lines+"\nDelivery: "+S.del+" ("+fmt(t.fee)+")\nTotal: "+fmt(t.total));
+}
+var tt;
+function toast(name){var t=$("#toast");t.innerHTML="✓ "+name+" added <button data-open='cartov'>View cart</button>";t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
+function add(id){S.cart[id]=(S.cart[id]||0)+1;save();renderCart();toast(byId(id).name)}
+function openOv(id){$("#"+id).classList.add("on")}
+function closeOv(id){$("#"+id).classList.remove("on")}
+function goShop(f){S.filter=f;renderChips();renderGrid();$("#shop").scrollIntoView({behavior:"smooth"})}
+function quick(id){
+ var p=byId(id);
+ $("#qv").innerHTML='<button class="x glass" data-close="qvov" aria-label="Close">✕</button><div class="pimg">'+art(p.cat)+'</div><div class="qi"><p class="cn">'+p.cat+' · '+p.cond+'</p><h3 style="font-size:24px">'+p.name+'</h3><div><b style="font-size:24px">'+fmt(p.price)+'</b>'+(p.old?'<s style="display:block;color:var(--mut);font-size:14px">'+fmt(p.old)+'</s>':'')+'</div>'+
+  '<div class="dl"><div><small>RAM</small><b>'+p.ram+'</b></div><div><small>Storage</small><b>'+p.storage+'</b></div><div><small>Warranty</small><b>'+p.warranty+'</b></div></div>'+
+  '<ul><li>✅ Tested &amp; certified genuine</li><li>✅ Same day Kampala delivery</li><li>✅ Pay on delivery</li></ul>'+
+  '<div class="row" style="margin:0"><button class="btn b1" data-addclose="'+p.id+'">Add to cart</button><a class="btn b3" target="_blank" rel="noopener" href="'+wa("Hello Uma Tech, is the "+p.name+" ("+fmt(p.price)+") available?")+'">💬 WhatsApp</a></div></div>';
+ openOv("qvov");
+}
+
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-go],[data-f],[data-like],[data-view],[data-add],[data-addclose],[data-chg],[data-del],[data-close],[data-open]");
+ if(!t)return;
+ var d=t.dataset;
+ if(d.go!==undefined)goShop(d.go);
+ else if(d.f){S.filter=d.f;renderChips();renderGrid()}
+ else if(d.like){var i=S.liked.indexOf(d.like);if(i>-1)S.liked.splice(i,1);else S.liked.push(d.like);renderChips();renderGrid()}
+ else if(d.view)quick(d.view);
+ else if(d.add)add(d.add);
+ else if(d.addclose){add(d.addclose);closeOv("qvov")}
+ else if(d.chg){S.cart[d.chg]=(S.cart[d.chg]||0)+Number(d.d);if(S.cart[d.chg]<=0)delete S.cart[d.chg];save();renderCart()}
+ else if(d.del){S.del=d.del;renderCart()}
+ else if(d.close)closeOv(d.close);
+ else if(d.open)openOv(d.open);
+});
+$("#openCart").onclick=$("#openCart2").onclick=function(){openOv("cartov")};
+$("#q").oninput=function(e){S.q=e.target.value;renderGrid()};
+$("#sort").onchange=function(e){S.sort=e.target.value;renderGrid()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeOv("qvov");closeOv("cartov")}});
+
+/* static bits */
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"))});
+$("#s-addr").textContent="📍 "+SHOP.addr;$("#s-hours").textContent="🕒 "+SHOP.hours;$("#s-phone").textContent="📞 "+SHOP.phone;
+$("#heroart").innerHTML='<div style="height:240px">'+art("phones")+'</div><div style="height:200px;align-self:center">'+art("laptops")+'</div><div style="height:130px">'+art("accessories")+'</div>';
+$("#svc").innerHTML=[["📱","Phone repairs","Screens, batteries, charging ports — most fixed same day."],["🔧","Laptop & IT support","Upgrades, software, networks and office setup."],["📹","CCTV installation","Home and business security cameras, installed and configured."]].map(function(s){
+ return'<div class="box"><span class="ic">'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a class="l" target="_blank" rel="noopener" href="'+wa("Hello Uma Tech, I'd like to book: "+s[1])+'">Book on WhatsApp →</a></div>'}).join("");
+
+load();renderChips();renderGrid();renderCart();
+</script>
+</body>
+</html>
