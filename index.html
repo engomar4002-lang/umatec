@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Cctv, Headphones, Laptop, MessageCircle, Minus, Heart, Eye, RefreshCw, ChevronDown, Home, Grid3x3, BadgeCheck, CreditCard, Plus, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck, Tv, Wallet, Wrench, X, MapPin, Clock, Phone } from "lucide-react";
+import {
+  ArrowRight, Cctv, Headphones, Laptop, MessageCircle, Minus, Heart, Eye,
+  RefreshCw, ChevronDown, Home, Grid3x3, BadgeCheck, CreditCard, Plus, Search,
+  ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck, Tv, Wallet,
+  Wrench, X, MapPin, Clock, Phone
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,39 +50,14 @@ const PRODUCTS: Product[] = [
 ];
 
 const PHONE_CATS = ["Phones"];
-
-const FILTERS: [string, string][] = [
-  ["all", "All"],
-  ["phones", "Phones"],
-  ["laptops", "Laptops"],
-  ["tvs", "TVs"],
-  ["accessories", "Accessories"],
-  ["deals", "Deals"],
-];
-
-const SHOP = {
-  addr: "Kampala Road, Kampala, Uganda",
-  hours: "Mon-Sat: 9AM - 7PM, Sun: 10AM - 5PM",
-};
-
-const CONTACTS = [
-  { phone: "0754438155", international: "+256754438155" },
-  { phone: "0762399626", international: "+256762399626" },
-];
-
+const FILTERS: [string, string][] = [["all", "All"], ["phones", "Phones"], ["laptops", "Laptops"], ["tvs", "TVs"], ["accessories", "Accessories"], ["deals", "Deals"]];
+const SHOP = { addr: "Kampala Road, Kampala, Uganda", hours: "Mon-Sat: 9AM - 7PM, Sun: 10AM - 5PM" };
+const CONTACTS = [{ phone: "0754438155", international: "+256754438155" }, { phone: "0762399626", international: "+256762399626" }];
 const BRANDS = ["Apple", "Samsung", "Tecno", "Infinix", "Xiaomi", "Itel", "Nokia", "HP", "Dell", "Lenovo"];
 
-function callLink(international: string): string {
-  return `tel:${international}`;
-}
-
-function waLink(message: string): string {
-  return `https://wa.me/256754438155?text=${encodeURIComponent(message)}`;
-}
-
-function fmt(amount: number): string {
-  return `UGX ${amount.toLocaleString("en-US")}`;
-}
+function callLink(international: string): string { return `tel:${international}`; }
+function waLink(message: string): string { return `https://wa.me/256754438155?text=${encodeURIComponent(message)}`; }
+function fmt(amount: number): string { return `UGX ${amount.toLocaleString("en-US")}`; }
 
 function cartTotal(cart: Record<string, number>, delivery: "kampala" | "upcountry" | "pickup"): { sub: number; fee: number; total: number } {
   const sub = Object.entries(cart).reduce((sum, [id, qty]) => {
@@ -85,8 +65,7 @@ function cartTotal(cart: Record<string, number>, delivery: "kampala" | "upcountr
     return sum + (p ? p.price * qty : 0);
   }, 0);
   const fee = delivery === "kampala" ? 10000 : delivery === "upcountry" ? 25000 : 0;
-  const total = sub + fee;
-  return { sub, fee, total };
+  return { sub, fee, total: sub + fee };
 }
 
 // ============ COMPONENTS ============
@@ -102,10 +81,7 @@ function Logo() {
 }
 
 function DeviceArt({ cat }: { cat: string }) {
-  const Icon = cat === "Phones" ? Smartphone :
-               cat === "Laptops" ? Laptop :
-               cat === "TVs" ? Tv :
-               Headphones;
+  const Icon = cat === "Phones" ? Smartphone : cat === "Laptops" ? Laptop : cat === "TVs" ? Tv : Headphones;
   return (
     <div className="flex h-full w-full items-center justify-center">
       <Icon className="h-24 w-24 text-primary/60" strokeWidth={1.5} />
@@ -134,8 +110,12 @@ function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: (
         <div className="h-full w-full transition duration-500 group-hover:scale-105"><DeviceArt cat={p.cat} /></div>
         <span className="absolute left-3 top-3 rounded-full glass px-2.5 py-1 text-[11px] font-semibold">{p.cond}</span>
         <div className="absolute bottom-3 right-3 flex gap-2">
-          <button onClick={onLike} aria-label={`Save ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Heart className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} /></button>
-          <button onClick={onView} aria-label={`Quick view ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Eye className="h-4 w-4" /></button>
+          <button onClick={onLike} aria-label={`Save ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110">
+            <Heart className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} />
+          </button>
+          <button onClick={onView} aria-label={`Quick view ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110">
+            <Eye className="h-4 w-4" />
+          </button>
         </div>
         {off > 0 && <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground">-{off}%</span>}
       </div>
@@ -152,7 +132,9 @@ function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: (
             <p className="font-display whitespace-nowrap text-xs font-bold min-[390px]:text-sm sm:text-base xl:text-lg">{fmt(p.price)}</p>
             {p.old && <p className="text-xs text-muted-foreground line-through">{fmt(p.old)}</p>}
           </div>
-          <button onClick={onAdd} aria-label={`Add ${p.name} to cart`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110"><Plus className="h-5 w-5" /></button>
+          <button onClick={onAdd} aria-label={`Add ${p.name} to cart`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110">
+            <Plus className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </article>
@@ -170,6 +152,7 @@ function Index() {
   const [view, setView] = useState<Product | null>(null);
   const [liked, setLiked] = useState<string[]>([]);
   const [sort, setSort] = useState("featured");
+  
   const like = (id: string) => setLiked((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
 
   useEffect(() => { try { setCart(JSON.parse(localStorage.getItem("uma_cart") || "{}")); } catch { /* ignore */ } }, []);
@@ -209,7 +192,7 @@ function Index() {
             <a href="#contact" className="transition hover:text-foreground">Contact</a>
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <a href={callLink(CONTACTS[0].international)} aria-label="Call Uma Tech on 0754438155" className="grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary"><Phone className="h-4 w-4" /></a>
+            <a href={callLink(CONTACTS[0].international)} aria-label="Call Uma Tech" className="grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary"><Phone className="h-4 w-4" /></a>
             <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-success px-4 py-2 text-sm font-semibold text-background sm:flex"><MessageCircle className="h-4 w-4" />WhatsApp</a>
             <button onClick={() => setOpen(true)} aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary">
               <ShoppingBag className="h-5 w-5" />
