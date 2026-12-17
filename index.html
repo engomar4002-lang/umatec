@@ -1,25 +1,128 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Cctv, Headphones, Laptop, MessageCircle, Minus, Heart, Eye, RefreshCw, ChevronDown, Home, Grid3x3, BadgeCheck, CreditCard, Plus, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck, Tv, Wallet, Wrench, X, MapPin, Clock, Phone } from "lucide-react";
-import hero from "@/assets/hero-devices.jpg";
-import logoAsset from "@/assets/uma-tech-connector-logo.png.asset.json";
-import { Button } from "@/components/ui/button";
-import { ContactNumbers } from "@/components/shop/ContactNumbers";
-import { DeviceArt } from "@/components/shop/DeviceArt";
-import { FILTERS, PHONE_CATS, PRODUCTS, SHOP, CONTACTS, callLink, cartTotal, fmt, waLink, type Product } from "@/components/shop/data";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala" }, { name: "description", content: "Genuine phones, laptops, TVs and accessories with warranty. Call or WhatsApp Uma Tech Solutions on 0754438155 or 0762399626." }, { property: "og:title", content: "Uma Tech Solutions – Premium Tech in Kampala" }, { property: "og:description", content: "Shop phones, laptops, TVs and accessories. Call or WhatsApp 0754438155 or 0762399626." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({
+    meta: [
+      { title: "Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala" },
+      { name: "description", content: "Genuine phones, laptops, TVs and accessories with warranty. Call or WhatsApp Uma Tech Solutions on 0754438155 or 0762399626." },
+      { property: "og:title", content: "Uma Tech Solutions – Premium Tech in Kampala" },
+      { property: "og:description", content: "Shop phones, laptops, TVs and accessories. Call or WhatsApp 0754438155 or 0762399626." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" }
+    ]
+  }),
   component: Index,
 });
 
+// ============ DATA ============
+interface Product {
+  id: string;
+  name: string;
+  cat: string;
+  cond: string;
+  price: number;
+  old?: number;
+  ram: string;
+  storage: string;
+  warranty: string;
+}
+
+const PRODUCTS: Product[] = [
+  { id: "p1", name: "iPhone 15 Pro Max 256GB", cat: "Phones", cond: "Brand New", price: 5200000, old: 5800000, ram: "8GB", storage: "256GB", warranty: "1 year" },
+  { id: "p2", name: "Samsung Galaxy S24 Ultra", cat: "Phones", cond: "Brand New", price: 4800000, ram: "12GB", storage: "512GB", warranty: "1 year" },
+  { id: "p3", name: "Tecno Camon 30 Premier", cat: "Phones", cond: "Brand New", price: 1800000, old: 2100000, ram: "8GB", storage: "256GB", warranty: "1 year" },
+  { id: "p4", name: "Infinix Note 40 Pro", cat: "Phones", cond: "Brand New", price: 1200000, ram: "8GB", storage: "256GB", warranty: "1 year" },
+  { id: "p5", name: "MacBook Air M2 13\"", cat: "Laptops", cond: "UK Used", price: 3500000, old: 4200000, ram: "8GB", storage: "256GB SSD", warranty: "3 months" },
+  { id: "p6", name: "HP EliteBook 840 G8", cat: "Laptops", cond: "UK Used", price: 2200000, ram: "16GB", storage: "512GB SSD", warranty: "3 months" },
+  { id: "p7", name: "Dell Latitude 5520", cat: "Laptops", cond: "UK Used", price: 1900000, ram: "16GB", storage: "512GB SSD", warranty: "3 months" },
+  { id: "p8", name: "Samsung 55\" 4K Smart TV", cat: "TVs", cond: "Brand New", price: 2800000, old: 3200000, ram: "–", storage: "–", warranty: "2 years" },
+  { id: "p9", name: "LG 43\" LED TV", cat: "TVs", cond: "Brand New", price: 1500000, ram: "–", storage: "–", warranty: "2 years" },
+  { id: "p10", name: "AirPods Pro 2nd Gen", cat: "Accessories", cond: "Brand New", price: 850000, old: 950000, ram: "–", storage: "–", warranty: "1 year" },
+  { id: "p11", name: "Samsung Galaxy Buds FE", cat: "Accessories", cond: "Brand New", price: 350000, ram: "–", storage: "–", warranty: "1 year" },
+  { id: "p12", name: "Fast Charger 65W", cat: "Accessories", cond: "Brand New", price: 120000, ram: "–", storage: "–", warranty: "6 months" },
+];
+
+const PHONE_CATS = ["Phones"];
+
+const FILTERS: [string, string][] = [
+  ["all", "All"],
+  ["phones", "Phones"],
+  ["laptops", "Laptops"],
+  ["tvs", "TVs"],
+  ["accessories", "Accessories"],
+  ["deals", "Deals"],
+];
+
+const SHOP = {
+  addr: "Kampala Road, Kampala, Uganda",
+  hours: "Mon-Sat: 9AM - 7PM, Sun: 10AM - 5PM",
+};
+
+const CONTACTS = [
+  { phone: "0754438155", international: "+256754438155" },
+  { phone: "0762399626", international: "+256762399626" },
+];
+
 const BRANDS = ["Apple", "Samsung", "Tecno", "Infinix", "Xiaomi", "Itel", "Nokia", "HP", "Dell", "Lenovo"];
 
+function callLink(international: string): string {
+  return `tel:${international}`;
+}
+
+function waLink(message: string): string {
+  return `https://wa.me/256754438155?text=${encodeURIComponent(message)}`;
+}
+
+function fmt(amount: number): string {
+  return `UGX ${amount.toLocaleString("en-US")}`;
+}
+
+function cartTotal(cart: Record<string, number>, delivery: "kampala" | "upcountry" | "pickup"): { sub: number; fee: number; total: number } {
+  const sub = Object.entries(cart).reduce((sum, [id, qty]) => {
+    const p = PRODUCTS.find((x) => x.id === id);
+    return sum + (p ? p.price * qty : 0);
+  }, 0);
+  const fee = delivery === "kampala" ? 10000 : delivery === "upcountry" ? 25000 : 0;
+  const total = sub + fee;
+  return { sub, fee, total };
+}
+
+// ============ COMPONENTS ============
 function Logo() {
   return (
     <a href="#home" className="flex shrink-0 items-center" aria-label="Uma Tech Solutions home">
-      <img src={logoAsset.url} alt="Uma Tech Solutions" width={1185} height={274} className="store-logo shrink-0" />
+      <div className="flex items-center gap-2">
+        <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground font-bold text-lg">U</div>
+        <span className="font-display text-xl font-bold">Uma Tech</span>
+      </div>
     </a>
+  );
+}
+
+function DeviceArt({ cat }: { cat: string }) {
+  const Icon = cat === "Phones" ? Smartphone :
+               cat === "Laptops" ? Laptop :
+               cat === "TVs" ? Tv :
+               Headphones;
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <Icon className="h-24 w-24 text-primary/60" strokeWidth={1.5} />
+    </div>
+  );
+}
+
+function ContactNumbers() {
+  return (
+    <div className="space-y-2">
+      {CONTACTS.map((contact) => (
+        <a key={contact.phone} href={callLink(contact.international)} className="flex items-center gap-3 hover:opacity-80">
+          <Phone className="h-5 w-5 shrink-0" />
+          {contact.phone}
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -31,8 +134,8 @@ function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: (
         <div className="h-full w-full transition duration-500 group-hover:scale-105"><DeviceArt cat={p.cat} /></div>
         <span className="absolute left-3 top-3 rounded-full glass px-2.5 py-1 text-[11px] font-semibold">{p.cond}</span>
         <div className="absolute bottom-3 right-3 flex gap-2">
-          <Button variant="unstyled" size="natural" onClick={onLike} aria-label={`Save ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Heart className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} /></Button>
-          <Button variant="unstyled" size="natural" onClick={onView} aria-label={`Quick view ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Eye className="h-4 w-4" /></Button>
+          <button onClick={onLike} aria-label={`Save ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Heart className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} /></button>
+          <button onClick={onView} aria-label={`Quick view ${p.name}`} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><Eye className="h-4 w-4" /></button>
         </div>
         {off > 0 && <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground">-{off}%</span>}
       </div>
@@ -49,13 +152,14 @@ function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: (
             <p className="font-display whitespace-nowrap text-xs font-bold min-[390px]:text-sm sm:text-base xl:text-lg">{fmt(p.price)}</p>
             {p.old && <p className="text-xs text-muted-foreground line-through">{fmt(p.old)}</p>}
           </div>
-          <Button variant="unstyled" size="natural" onClick={onAdd} aria-label={`Add ${p.name} to cart`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110"><Plus className="h-5 w-5" /></Button>
+          <button onClick={onAdd} aria-label={`Add ${p.name} to cart`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110"><Plus className="h-5 w-5" /></button>
         </div>
       </div>
     </article>
   );
 }
 
+// ============ MAIN PAGE ============
 function Index() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [open, setOpen] = useState(false);
@@ -99,18 +203,18 @@ function Index() {
           <Logo />
           <nav className="ml-5 hidden gap-4 text-sm text-muted-foreground xl:flex">
             {([["Phones", "phones"], ["Laptops", "laptops"], ["TVs", "tvs"], ["Accessories", "accessories"], ["Deals", "deals"]] as const).map(([l, f]) => (
-              <Button variant="unstyled" size="natural" key={f} onClick={() => goShop(f)} className="transition hover:text-foreground">{l}</Button>
+              <button key={f} onClick={() => goShop(f)} className="transition hover:text-foreground">{l}</button>
             ))}
             <a href="#services" className="transition hover:text-foreground">Repairs & IT</a>
             <a href="#contact" className="transition hover:text-foreground">Contact</a>
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <Button asChild variant="outline" size="icon" className="rounded-full" title="Call 0754438155"><a href={callLink(CONTACTS[0].international)} aria-label="Call Uma Tech on 0754438155"><Phone className="h-4 w-4" /></a></Button>
+            <a href={callLink(CONTACTS[0].international)} aria-label="Call Uma Tech on 0754438155" className="grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary"><Phone className="h-4 w-4" /></a>
             <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-success px-4 py-2 text-sm font-semibold text-background sm:flex"><MessageCircle className="h-4 w-4" />WhatsApp</a>
-            <Button variant="unstyled" size="natural" onClick={() => setOpen(true)} aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary">
+            <button onClick={() => setOpen(true)} aria-label="Cart" className="relative grid h-10 w-10 place-items-center rounded-full border border-border bg-secondary transition hover:border-primary">
               <ShoppingBag className="h-5 w-5" />
               {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-foreground">{count}</span>}
-            </Button>
+            </button>
           </div>
         </div>
       </header>
@@ -124,8 +228,8 @@ function Index() {
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl">Smart tech.<br /><span className="text-gradient">Simple solutions.</span></h1>
             <p className="mt-5 max-w-lg text-base text-muted-foreground xl:text-lg">Genuine phones, laptops and TVs — brand new and UK used — with warranty, honest advice and same day delivery.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="unstyled" size="natural" onClick={() => goShop("all")} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">Shop now <ArrowRight className="h-4 w-4" /></Button>
-              <Button variant="unstyled" size="natural" onClick={() => goShop("deals")} className="rounded-full border border-border bg-secondary px-6 py-3 font-semibold transition hover:border-primary">View deals</Button>
+              <button onClick={() => goShop("all")} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition hover:scale-[1.03]">Shop now <ArrowRight className="h-4 w-4" /></button>
+              <button onClick={() => goShop("deals")} className="rounded-full border border-border bg-secondary px-6 py-3 font-semibold transition hover:border-primary">View deals</button>
             </div>
             <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
               {[["5k+", "Happy customers"], ["1 yr", "Warranty on new"], ["24h", "Kampala delivery"]].map(([a, b]) => (
@@ -134,8 +238,8 @@ function Index() {
             </div>
           </div>
           <div className="relative min-w-0 pb-5 md:pb-0">
-            <div className="overflow-hidden rounded-3xl border border-border shadow-glow">
-              <img src={hero} alt="Premium smartphone, laptop and earbuds" width={1600} height={1008} className="aspect-[1600/1008] h-auto w-full object-cover" />
+            <div className="overflow-hidden rounded-3xl border border-border shadow-glow bg-gradient-to-br from-primary/20 to-secondary aspect-[1600/1008] flex items-center justify-center">
+              <Smartphone className="h-32 w-32 text-primary/40" strokeWidth={1} />
             </div>
             <div className="absolute -bottom-5 left-4 flex animate-floaty items-center gap-3 rounded-2xl glass p-3 sm:left-8">
               <ShieldCheck className="h-8 w-8 text-success" /><div><p className="text-sm font-semibold">100% genuine</p><p className="text-xs text-muted-foreground">Tested & certified</p></div>
@@ -163,12 +267,12 @@ function Index() {
           {[[Smartphone, "Phones", "phones", "iPhone, Samsung, Tecno…"], [Laptop, "Laptops", "laptops", "MacBook, HP, Dell"], [Tv, "Smart TVs", "tvs", "4K & LED"], [Headphones, "Accessories", "accessories", "Earbuds, chargers"]].map(([Icon, t, f, d]) => {
             const I = Icon as typeof Smartphone;
             return (
-              <Button variant="unstyled" size="natural" key={f as string} onClick={() => goShop(f as string)} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 text-left transition hover:-translate-y-1 hover:border-primary/50 sm:p-6">
+              <button key={f as string} onClick={() => goShop(f as string)} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 text-left transition hover:-translate-y-1 hover:border-primary/50 sm:p-6">
                 <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/20 blur-2xl transition group-hover:bg-primary/40" />
                 <I className="h-8 w-8 text-primary" />
                 <p className="mt-6 font-display text-lg font-semibold">{t as string}</p>
                 <p className="text-xs text-muted-foreground">{d as string}</p>
-              </Button>
+              </button>
             );
           })}
         </div>
@@ -180,17 +284,17 @@ function Index() {
           <div><h2 className="text-3xl font-bold sm:text-4xl">Featured products</h2><p className="mt-2 text-muted-foreground">Hand-picked, tested and ready to deliver.</p></div>
           <label className="flex w-full items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2.5 focus-within:border-primary md:w-80">
             <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search phones, laptops, TVs…" className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search phones, laptops, TVs…" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
           </label>
         </div>
         <div className="mt-6 grid min-w-0 grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="flex min-w-0 gap-2 overflow-x-auto pb-2">
-          {[...FILTERS, ["saved", `Saved (${liked.length})`] as [string, string]].map(([f, l]) => (
-            <Button variant="unstyled" size="natural" key={f} onClick={() => setFilter(f)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-muted-foreground hover:text-foreground"}`}>{l}</Button>
-          ))}
-        </div>
+          <div className="flex min-w-0 gap-2 overflow-x-auto pb-2">
+            {[...FILTERS, ["saved", `Saved (${liked.length})`] as [string, string]].map(([f, l]) => (
+              <button key={f} onClick={() => setFilter(f)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-muted-foreground hover:text-foreground"}`}>{l}</button>
+            ))}
+          </div>
           <label className="relative w-fit shrink-0"><span className="sr-only">Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)} className="appearance-none rounded-full border border-border bg-secondary py-2 pl-4 pr-9 text-sm outline-hidden focus:border-primary">
+            <select value={sort} onChange={(e) => setSort(e.target.value)} className="appearance-none rounded-full border border-border bg-secondary py-2 pl-4 pr-9 text-sm outline-none focus:border-primary">
               <option value="featured">Featured</option><option value="low">Price: low</option><option value="high">Price: high</option>
             </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </label>
@@ -252,7 +356,7 @@ function Index() {
           {[["Fast delivery and the phone was exactly as described.", "Sample customer, Ntinda"], ["Fixed my laptop screen the same day. Great service.", "Sample customer, Kololo"], ["Fair prices and honest advice. I will buy again.", "Sample customer, Makindye"]].map(([t, n]) => (
             <figure key={n} className="rounded-2xl border border-border bg-card p-6">
               <div className="flex gap-1">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-gold text-gold" />)}</div>
-              <blockquote className="mt-4 text-lg">“{t}”</blockquote><figcaption className="mt-4 text-sm text-muted-foreground">{n}</figcaption>
+              <blockquote className="mt-4 text-lg">"{t}"</blockquote><figcaption className="mt-4 text-sm text-muted-foreground">{n}</figcaption>
             </figure>
           ))}
         </div>
@@ -296,7 +400,7 @@ function Index() {
       </footer>
 
       {/* Toast */}
-      <div role="status" className={`fixed bottom-24 left-1/2 lg:bottom-6 z-50 -translate-x-1/2 w-max max-w-[92vw] truncate rounded-full glass px-5 py-3 text-sm font-medium shadow-glow transition ${toast ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>✓ {toast} added <Button variant="unstyled" size="natural" onClick={() => setOpen(true)} className="ml-2 text-primary">View cart</Button></div>
+      <div role="status" className={`fixed bottom-24 left-1/2 lg:bottom-6 z-50 -translate-x-1/2 w-max max-w-[92vw] truncate rounded-full glass px-5 py-3 text-sm font-medium shadow-glow transition ${toast ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>✓ {toast} added <button onClick={() => setOpen(true)} className="ml-2 text-primary">View cart</button></div>
 
       {/* Floating WhatsApp (desktop) */}
       <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-success text-background shadow-glow transition hover:scale-110 lg:grid"><MessageCircle className="h-7 w-7" /></a>
@@ -304,9 +408,9 @@ function Index() {
       {/* Mobile bottom bar */}
       <nav aria-label="Quick menu" className="store-bottom-nav fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 rounded-2xl border border-border glass p-1.5 lg:hidden">
         <a href="#home" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px]"><Home className="h-5 w-5" />Home</a>
-        <Button variant="unstyled" size="natural" onClick={() => goShop("all")} className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px]"><Grid3x3 className="h-5 w-5" />Shop</Button>
+        <button onClick={() => goShop("all")} className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px]"><Grid3x3 className="h-5 w-5" />Shop</button>
         <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-success"><MessageCircle className="h-5 w-5" />WhatsApp</a>
-        <Button variant="unstyled" size="natural" onClick={() => setOpen(true)} className="relative flex flex-col items-center gap-0.5 rounded-xl bg-primary py-1.5 text-[11px] text-primary-foreground"><ShoppingBag className="h-5 w-5" />Cart{count > 0 && ` (${count})`}</Button>
+        <button onClick={() => setOpen(true)} className="relative flex flex-col items-center gap-0.5 rounded-xl bg-primary py-1.5 text-[11px] text-primary-foreground"><ShoppingBag className="h-5 w-5" />Cart{count > 0 && ` (${count})`}</button>
       </nav>
 
       {/* Quick view */}
@@ -314,7 +418,7 @@ function Index() {
         <div className="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6">
           <div onClick={() => setView(null)} className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
           <div role="dialog" aria-label={view.name} className="relative grid max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-border bg-card sm:grid-cols-2 sm:rounded-3xl">
-            <Button variant="unstyled" size="natural" onClick={() => setView(null)} aria-label="Close" className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass"><X className="h-4 w-4" /></Button>
+            <button onClick={() => setView(null)} aria-label="Close" className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass"><X className="h-4 w-4" /></button>
             <div className="grid aspect-[4/3] place-items-center sm:aspect-square bg-[radial-gradient(circle_at_50%_30%,var(--secondary),var(--card))] p-10"><DeviceArt cat={view.cat} /></div>
             <div className="flex flex-col gap-4 p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">{view.cat} · {view.cond}</p>
@@ -323,7 +427,7 @@ function Index() {
               <dl className="grid grid-cols-3 gap-2 text-center [&_dd]:break-words">{[["RAM", view.ram], ["Storage", view.storage], ["Warranty", view.warranty]].map(([k, v]) => <div key={k} className="rounded-xl bg-secondary p-3"><dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="text-sm font-semibold">{v}</dd></div>)}</dl>
               <ul className="space-y-2 text-sm text-muted-foreground">{["Tested & certified genuine", "Same day Kampala delivery", "Pay on delivery"].map((x) => <li key={x} className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-success" />{x}</li>)}</ul>
               <div className="mt-auto grid gap-2 sm:grid-cols-2">
-                <Button variant="unstyled" size="natural" onClick={() => { add(view); setView(null); }} className="rounded-full bg-primary py-3 font-semibold text-primary-foreground shadow-glow">Add to cart</Button>
+                <button onClick={() => { add(view); setView(null); }} className="rounded-full bg-primary py-3 font-semibold text-primary-foreground shadow-glow">Add to cart</button>
                 <a href={waLink(`Hello Uma Tech, is the ${view.name} (${fmt(view.price)}) available?`)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-success py-3 font-semibold text-background"><MessageCircle className="h-4 w-4 shrink-0" />WhatsApp</a>
               </div>
             </div>
@@ -335,20 +439,20 @@ function Index() {
       <div className={`fixed inset-0 z-50 transition ${open ? "" : "pointer-events-none"}`}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-background/70 backdrop-blur-sm transition ${open ? "opacity-100" : "opacity-0"}`} />
         <aside aria-label="Your cart" className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-border bg-card transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
-          <div className="flex items-center justify-between border-b border-border p-5"><h2 className="text-xl font-bold">Your cart</h2><Button variant="unstyled" size="natural" onClick={() => setOpen(false)} aria-label="Close cart"><X className="h-5 w-5" /></Button></div>
+          <div className="flex items-center justify-between border-b border-border p-5"><h2 className="text-xl font-bold">Your cart</h2><button onClick={() => setOpen(false)} aria-label="Close cart"><X className="h-5 w-5" /></button></div>
           <div className="flex-1 space-y-3 overflow-y-auto p-5">
             {count === 0 && <p className="py-10 text-center text-muted-foreground">Your cart is empty.</p>}
             {Object.entries(cart).map(([id, n]) => { const p = PRODUCTS.find((x) => x.id === id); if (!p) return null; return (
               <div key={id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-secondary p-3">
                 <div className="h-14 w-14"><DeviceArt cat={p.cat} /></div>
                 <div className="min-w-0"><p className="truncate text-sm font-semibold">{p.name}</p><p className="text-xs text-muted-foreground">{fmt(p.price)}</p></div>
-                <div className="flex items-center gap-2"><Button variant="unstyled" size="natural" onClick={() => chg(id, -1)} aria-label="Decrease" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Minus className="h-3 w-3" /></Button><span className="w-4 text-center text-sm">{n}</span><Button variant="unstyled" size="natural" onClick={() => chg(id, 1)} aria-label="Increase" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Plus className="h-3 w-3" /></Button></div>
+                <div className="flex items-center gap-2"><button onClick={() => chg(id, -1)} aria-label="Decrease" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Minus className="h-3 w-3" /></button><span className="w-4 text-center text-sm">{n}</span><button onClick={() => chg(id, 1)} aria-label="Increase" className="grid h-7 w-7 place-items-center rounded-full border border-border"><Plus className="h-3 w-3" /></button></div>
               </div>); })}
           </div>
           {count > 0 && (
             <div className="space-y-3 border-t border-border p-5">
               <div className="grid grid-cols-3 gap-2">{([["kampala", "Kampala"], ["upcountry", "Upcountry"], ["pickup", "Pickup"]] as const).map(([v, l]) => (
-                <Button variant="unstyled" size="natural" key={v} onClick={() => setDelivery(v)} className={`rounded-lg px-2 py-2 text-xs font-medium ${delivery === v ? "bg-primary text-primary-foreground" : "border border-border"}`}>{l}</Button>))}</div>
+                <button key={v} onClick={() => setDelivery(v)} className={`rounded-lg px-2 py-2 text-xs font-medium ${delivery === v ? "bg-primary text-primary-foreground" : "border border-border"}`}>{l}</button>))}</div>
               <div className="flex justify-between text-sm text-muted-foreground"><span>Subtotal</span><span>{fmt(sub)}</span></div>
               <div className="flex justify-between text-sm text-muted-foreground"><span>Delivery</span><span>{fmt(fee)}</span></div>
               <div className="flex justify-between font-display text-lg font-bold"><span>Total</span><span>{fmt(total)}</span></div>
