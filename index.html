@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Cctv, Headphones, Laptop, MessageCircle, Minus, Heart, Eye, RefreshCw, ChevronDown, Home, Grid3x3, BadgeCheck, CreditCard, Plus, Search, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Star, Truck, Tv, Wallet, Wrench, X, MapPin, Clock, Phone } from "lucide-react";
 import hero from "@/assets/hero-devices.jpg";
 import logoAsset from "@/assets/uma-tech-connector-logo.png.asset.json";
@@ -58,20 +58,41 @@ function ProductCard({ p, onAdd, onView, liked, onLike }: { p: Product; onAdd: (
 
 function Index() {
   const [cart, setCart] = useState<Record<string, number>>({});
+  const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
   const [delivery, setDelivery] = useState<"kampala" | "upcountry" | "pickup">("kampala");
   const [toast, setToast] = useState("");
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [view, setView] = useState<Product | null>(null);
   const [liked, setLiked] = useState<string[]>([]);
   const [sort, setSort] = useState("featured");
   const like = (id: string) => setLiked((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
 
-  useEffect(() => { try { setCart(JSON.parse(localStorage.getItem("uma_cart") || "{}")); } catch { /* ignore */ } }, []);
-  useEffect(() => { try { localStorage.setItem("uma_cart", JSON.stringify(cart)); } catch { /* ignore */ } }, [cart]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("uma_cart") || "{}");
+      setCart(Object.fromEntries(
+        Object.entries(saved || {}).filter(
+          ([id, n]) => typeof n === "number" && n > 0 && PRODUCTS.some((p) => p.id === id)
+        )
+      ) as Record<string, number>);
+    } catch { /* ignore */ }
+    setLoaded(true);
+  }, []);
 
-  const add = (p: Product) => { setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 })); setToast(p.name); setTimeout(() => setToast(""), 1800); };
+  useEffect(() => {
+    if (!loaded) return;
+    try { localStorage.setItem("uma_cart", JSON.stringify(cart)); } catch { /* ignore */ }
+  }, [cart, loaded]);
+
+  const add = (p: Product) => {
+    setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
+    setToast(p.name);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 1800);
+  };
   const chg = (id: string, d: number) => setCart((c) => { const n = { ...c, [id]: (c[id] ?? 0) + d }; if ((n[id] ?? 0) <= 0) delete n[id]; return n; });
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   const { sub, fee, total } = cartTotal(cart, delivery);
@@ -88,7 +109,11 @@ function Index() {
     const lines = Object.entries(cart).map(([id, n]) => { const p = PRODUCTS.find((x) => x.id === id); return p ? `• ${p.name} x${n} – ${fmt(p.price * n)}` : ""; });
     return `Hello Uma Tech, I'd like to order:\n${lines.join("\n")}\nDelivery: ${delivery} (${fmt(fee)})\nTotal: ${fmt(total)}`;
   };
-  const goShop = (f: string) => { setFilter(f); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); };
+  const goShop = (f: string) => {
+    setQ("");
+    setFilter(f);
+    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div id="home" className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -334,7 +359,7 @@ function Index() {
       {/* Cart drawer */}
       <div className={`fixed inset-0 z-50 transition ${open ? "" : "pointer-events-none"}`}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-background/70 backdrop-blur-sm transition ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside aria-label="Your cart" className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-border bg-card transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <aside inert={!open} aria-label="Your cart" className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-border bg-card transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex items-center justify-between border-b border-border p-5"><h2 className="text-xl font-bold">Your cart</h2><Button variant="unstyled" size="natural" onClick={() => setOpen(false)} aria-label="Close cart"><X className="h-5 w-5" /></Button></div>
           <div className="flex-1 space-y-3 overflow-y-auto p-5">
             {count === 0 && <p className="py-10 text-center text-muted-foreground">Your cart is empty.</p>}
