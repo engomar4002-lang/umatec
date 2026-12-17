@@ -5,10 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Uma Tech Solutions – Premium Phones, Laptops & TVs in Kampala</title>
 <meta name="description" content="Genuine phones, laptops, TVs and accessories with warranty. Call or WhatsApp Uma Tech Solutions on 0754438155 or 0762399626." />
-<meta property="og:title" content="Uma Tech Solutions – Premium Tech in Kampala" />
-<meta property="og:description" content="Shop phones, laptops, TVs and accessories. Call or WhatsApp 0754438155 or 0762399626." />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -17,10 +13,13 @@
     theme: {
       extend: {
         colors: {
-          navy: { 900: '#07090f', 800: '#0a0e1a', 700: '#111827' },
-          brand: { 500: '#3b82f6', 600: '#2563eb' },
+          navy: { 900: '#050810', 800: '#0a0f1e', 700: '#111827' },
+          brand: { 500: '#2563eb', 600: '#1d4ed8' },
         },
-        fontFamily: { display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        fontFamily: {
+          display: ['Inter', 'sans-serif'],
+          tech: ['Orbitron', 'sans-serif'],
+        },
       }
     }
   }
@@ -28,7 +27,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -37,104 +36,201 @@
 
 <style>
   * { font-family: 'Inter', sans-serif; }
-  :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222 47% 10%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
-    --border: 222 47% 15%;
-    --input: 222 47% 15%;
-    --ring: 217 91% 60%;
-    --success: 142 76% 36%;
-    --gold: 38 92% 50%;
+  body { background: #050810; color: #e5e7eb; overflow-x: hidden; }
+
+  /* Premium noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
   }
-  body { background: #07090f; color: #e5e7eb; }
-  .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-  .bg-brand-gradient { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+
+  /* Ambient glow orbs */
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+  }
   .text-gradient-hero {
-    background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+    background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 40%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .shadow-glow { box-shadow: 0 10px 40px -10px rgba(37, 99, 235, 0.5); }
+  .shadow-glow-gold { box-shadow: 0 10px 40px -10px rgba(245, 158, 11, 0.4); }
+
   .store-shell { max-width: 1280px; margin-inline: auto; }
   .store-opening { padding-top: 2rem; padding-bottom: 2rem; }
   .store-bottom-nav { max-width: 420px; margin-inline: auto; }
+
   .grid-bg {
     background-image:
-      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
   }
+
+  /* Slider animations */
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-slide { animation: slide 35s linear infinite; }
+  .animate-slide-slow { animation: slide 50s linear infinite; }
+
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .animate-marquee { animation: marquee 30s linear infinite; }
+
   @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   .animate-floaty { animation: floaty 3s ease-in-out infinite; }
-  .hero-image-glow {
-    box-shadow: 0 0 80px rgba(59, 130, 246, 0.3), 0 0 120px rgba(239, 68, 68, 0.15);
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
   }
-  .nav-link { color: #9ca3af; transition: color 0.2s; }
+  .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+
+  .hero-image-glow {
+    box-shadow: 0 0 100px rgba(59, 130, 246, 0.35), 0 0 150px rgba(239, 68, 68, 0.15);
+  }
+
+  .nav-link { color: #9ca3af; transition: all 0.3s; position: relative; }
   .nav-link:hover { color: #ffffff; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transition: width 0.3s;
+  }
+  .nav-link:hover::after { width: 100%; }
+
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .logo-tech { font-family: 'Orbitron', sans-serif; }
+
+  /* Premium card hover */
+  .premium-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .premium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 20px 60px -20px rgba(37, 99, 235, 0.4);
+  }
+
+  /* Slider track */
+  .slider-track {
+    display: flex;
+    width: max-content;
+  }
+  .slider-track:hover { animation-play-state: paused; }
+
+  /* Gradient border effect */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(#0a0f1e, #0a0f1e) padding-box,
+                linear-gradient(135deg, #3b82f6, #8b5cf6, #f59e0b) border-box;
+    border: 1px solid transparent;
+  }
+
+  /* Contact premium style */
+  .contact-premium {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
 </style>
 </head>
 <body class="antialiased">
 <div id="root"></div>
 
 <script type="text/babel">
-const { useEffect, useMemo, useState } = React;
+const { useEffect, useMemo, useState, useRef } = React;
 
 const I = ({ name, className, fill }) => <i data-lucide={name} className={className} fill={fill}></i>;
 
-// UT Logo SVG matching the screenshot
+// ===== EXACT UT LOGO SVG =====
 function LogoSVG({ className }) {
   return (
-    <svg viewBox="0 0 140 36" className={className} xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 380 72" className={className} xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#3b82f6"/>
           <stop offset="100%" stopColor="#1d4ed8"/>
         </linearGradient>
       </defs>
-      {/* UT icon */}
-      <g>
-        <rect x="2" y="4" width="28" height="28" rx="6" fill="url(#logoGrad)"/>
-        <path d="M8 10 L8 22 Q8 26 12 26 L16 26 Q20 26 20 22 L20 10" stroke="white" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-        <path d="M14 10 L14 18 Q14 22 18 22 L22 22" stroke="white" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-        <circle cx="24" cy="8" r="2" fill="#ef4444"/>
-        <path d="M24 8 L28 6" stroke="#ef4444" strokeWidth="1.5" strokeLinecap="round"/>
+      {/* UT Monogram */}
+      <g transform="translate(2, 6)">
+        {/* Outer U shape */}
+        <path d="M 6 8 L 6 40 Q 6 54 20 54 L 24 54 Q 34 54 34 40 L 34 8" 
+              stroke="url(#blueGrad)" strokeWidth="7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        {/* T vertical */}
+        <path d="M 20 8 L 20 38" stroke="url(#blueGrad)" strokeWidth="7" strokeLinecap="round"/>
+        {/* T horizontal top */}
+        <path d="M 10 8 L 30 8" stroke="url(#blueGrad)" strokeWidth="7" strokeLinecap="round"/>
+        {/* Circuit line extending right */}
+        <path d="M 34 8 L 50 8" stroke="#3b82f6" strokeWidth="4" strokeLinecap="round"/>
+        {/* Red dot at end */}
+        <circle cx="54" cy="8" r="4.5" fill="#ef4444"/>
+        {/* Blue dot at bottom */}
+        <circle cx="20" cy="54" r="4" fill="#3b82f6"/>
       </g>
-      {/* Text */}
-      <text x="38" y="18" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="white" letter-spacing="1">UMA TECH</text>
-      <text x="38" y="28" font-family="Inter, sans-serif" font-weight="600" font-size="8" fill="#9ca3af" letter-spacing="3">SOLUTIONS</text>
+      {/* UMA TECH text */}
+      <text x="78" y="42" className="logo-tech" fontWeight="800" fontSize="32" fill="white" letterSpacing="1">UMA TECH</text>
+      {/* SOLUTIONS text */}
+      <text x="80" y="62" fontWeight="500" fontSize="13" fill="#9ca3af" letterSpacing="6">SOLUTIONS</text>
     </svg>
   );
 }
 
 const PRODUCTS = [
-  { id: "p1", name: "iPhone 15 Pro Max 256GB", cat: "Phones", cond: "Brand New", price: 5200000, old: 5800000, ram: "8GB", storage: "256GB", warranty: "1 year" },
-  { id: "p2", name: "Samsung Galaxy S24 Ultra", cat: "Phones", cond: "Brand New", price: 4800000, ram: "12GB", storage: "512GB", warranty: "1 year" },
-  { id: "p3", name: "Tecno Camon 30 Premier", cat: "Phones", cond: "Brand New", price: 1800000, old: 2100000, ram: "8GB", storage: "256GB", warranty: "1 year" },
-  { id: "p4", name: "Infinix Note 40 Pro", cat: "Phones", cond: "Brand New", price: 1200000, ram: "8GB", storage: "256GB", warranty: "1 year" },
-  { id: "p5", name: 'MacBook Air M2 13"', cat: "Laptops", cond: "UK Used", price: 3500000, old: 4200000, ram: "8GB", storage: "256GB SSD", warranty: "3 months" },
-  { id: "p6", name: "HP EliteBook 840 G8", cat: "Laptops", cond: "UK Used", price: 2200000, ram: "16GB", storage: "512GB SSD", warranty: "3 months" },
-  { id: "p7", name: "Dell Latitude 5520", cat: "Laptops", cond: "UK Used", price: 1900000, ram: "16GB", storage: "512GB SSD", warranty: "3 months" },
-  { id: "p8", name: 'Samsung 55" 4K Smart TV', cat: "TVs", cond: "Brand New", price: 2800000, old: 3200000, ram: "–", storage: "–", warranty: "2 years" },
-  { id: "p9", name: 'LG 43" LED TV', cat: "TVs", cond: "Brand New", price: 1500000, ram: "–", storage: "–", warranty: "2 years" },
-  { id: "p10", name: "AirPods Pro 2nd Gen", cat: "Accessories", cond: "Brand New", price: 850000, old: 950000, ram: "–", storage: "–", warranty: "1 year" },
-  { id: "p11", name: "Samsung Galaxy Buds FE", cat: "Accessories", cond: "Brand New", price: 350000, ram: "–", storage: "–", warranty: "1 year" },
-  { id: "p12", name: "Fast Charger 65W", cat: "Accessories", cond: "Brand New", price: 120000, ram: "–", storage: "–", warranty: "6 months" },
+  { id: "p1", name: "iPhone 15 Pro Max 256GB", cat: "Phones", cond: "Brand New", price: 5200000, old: 5800000, ram: "8GB", storage: "256GB", warranty: "1 year", img: "https://images.unsplash.com/photo-1696446702183-cbd13d78e1e7?w=400&q=80" },
+  { id: "p2", name: "Samsung Galaxy S24 Ultra", cat: "Phones", cond: "Brand New", price: 4800000, ram: "12GB", storage: "512GB", warranty: "1 year", img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80" },
+  { id: "p3", name: "Tecno Camon 30 Premier", cat: "Phones", cond: "Brand New", price: 1800000, old: 2100000, ram: "8GB", storage: "256GB", warranty: "1 year", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80" },
+  { id: "p4", name: "Infinix Note 40 Pro", cat: "Phones", cond: "Brand New", price: 1200000, ram: "8GB", storage: "256GB", warranty: "1 year", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" },
+  { id: "p5", name: 'MacBook Air M2 13"', cat: "Laptops", cond: "UK Used", price: 3500000, old: 4200000, ram: "8GB", storage: "256GB SSD", warranty: "3 months", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80" },
+  { id: "p6", name: "HP EliteBook 840 G8", cat: "Laptops", cond: "UK Used", price: 2200000, ram: "16GB", storage: "512GB SSD", warranty: "3 months", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" },
+  { id: "p7", name: "Dell Latitude 5520", cat: "Laptops", cond: "UK Used", price: 1900000, ram: "16GB", storage: "512GB SSD", warranty: "3 months", img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=80" },
+  { id: "p8", name: 'Samsung 55" 4K Smart TV', cat: "TVs", cond: "Brand New", price: 2800000, old: 3200000, ram: "–", storage: "–", warranty: "2 years", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&q=80" },
+  { id: "p9", name: 'LG 43" LED TV', cat: "TVs", cond: "Brand New", price: 1500000, ram: "–", storage: "–", warranty: "2 years", img: "https://images.unsplash.com/photo-1461151304267-38535e780c79?w=400&q=80" },
+  { id: "p10", name: "AirPods Pro 2nd Gen", cat: "Accessories", cond: "Brand New", price: 850000, old: 950000, ram: "–", storage: "–", warranty: "1 year", img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80" },
+  { id: "p11", name: "Samsung Galaxy Buds FE", cat: "Accessories", cond: "Brand New", price: 350000, ram: "–", storage: "–", warranty: "1 year", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" },
+  { id: "p12", name: "Fast Charger 65W", cat: "Accessories", cond: "Brand New", price: 120000, ram: "–", storage: "–", warranty: "6 months", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80" },
 ];
+
 const PHONE_CATS = ["Phones"];
 const FILTERS = [["all","All"],["phones","Phones"],["laptops","Laptops"],["tvs","TVs"],["accessories","Accessories"],["deals","Deals"]];
 const SHOP = { addr: "Kampala Road, Kampala, Uganda", hours: "Mon-Sat: 9AM - 7PM, Sun: 10AM - 5PM" };
@@ -153,20 +249,31 @@ const cartTotal = (cart, delivery) => {
 function Logo() {
   return (
     <a href="#home" className="flex shrink-0 items-center" aria-label="Uma Tech Solutions home">
-      <LogoSVG className="h-9 w-auto" />
+      <LogoSVG className="h-11 w-auto" />
     </a>
   );
 }
 
-function DeviceArt({ cat }) {
+function DeviceArt({ cat, img }) {
+  if (img) {
+    return <img src={img} alt={cat} className="h-full w-full object-cover rounded-lg" />;
+  }
   const icon = cat === "Phones" ? "smartphone" : cat === "Laptops" ? "laptop" : cat === "TVs" ? "tv" : "headphones";
   return <div className="flex h-full w-full items-center justify-center"><I name={icon} className="h-20 w-20 text-primary/60" /></div>;
 }
 
 function ContactNumbers() {
   return (
-    <div className="space-y-2">
-      {CONTACTS.map(c => <a key={c.phone} href={callLink(c.international)} className="flex items-center gap-3 hover:opacity-80"><I name="phone" className="h-5 w-5 shrink-0" />{c.phone}</a>)}
+    <div className="space-y-3">
+      {CONTACTS.map(c => (
+        <a key={c.phone} href={callLink(c.international)} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-primary/50 hover:bg-white/10">
+          <div className="grid h-10 w-10 place-items-center rounded-full bg-primary/20"><I name="phone" className="h-5 w-5 text-primary" /></div>
+          <div>
+            <p className="text-xs text-muted-foreground">Call us</p>
+            <p className="text-lg font-semibold text-white">{c.phone}</p>
+          </div>
+        </a>
+      ))}
     </div>
   );
 }
@@ -174,31 +281,45 @@ function ContactNumbers() {
 function ProductCard({ p, onAdd, onView, liked, onLike }) {
   const off = p.old ? Math.round(100 - (p.price / p.old) * 100) : 0;
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow">
-      <div className="relative grid aspect-[4/3] place-items-center bg-[radial-gradient(circle_at_50%_30%,hsl(var(--secondary)),hsl(var(--card)))] p-6">
-        <div className="h-full w-full transition duration-500 group-hover:scale-105"><DeviceArt cat={p.cat} /></div>
-        <span className="absolute left-3 top-3 rounded-full glass px-2.5 py-1 text-[11px] font-semibold">{p.cond}</span>
+    <article className="premium-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent">
+      <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-br from-white/[0.02] to-transparent p-4">
+        <div className="h-full w-full overflow-hidden rounded-xl transition duration-500 group-hover:scale-105">
+          <DeviceArt cat={p.cat} img={p.img} />
+        </div>
+        <span className="absolute left-3 top-3 rounded-full glass px-2.5 py-1 text-[11px] font-semibold text-white/90">{p.cond}</span>
         <div className="absolute bottom-3 right-3 flex gap-2">
           <button onClick={onLike} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><I name="heart" className={`h-4 w-4 ${liked ? "fill-accent text-accent" : ""}`} /></button>
           <button onClick={onView} className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"><I name="eye" className="h-4 w-4" /></button>
         </div>
         {off > 0 && <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground">-{off}%</span>}
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">{p.cat}</p>
-        <h3 className="min-h-12 min-w-0 break-words text-sm font-semibold leading-6 sm:text-base">{p.name}</h3>
+        <h3 className="min-h-12 min-w-0 break-words text-sm font-semibold leading-6 text-white sm:text-base">{p.name}</h3>
         <div className="flex flex-wrap gap-1.5">
-          {[p.ram, p.storage, p.warranty + " warranty"].filter(x => !x.startsWith("–")).map(x => <span key={x} className="rounded-md bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground">{x}</span>)}
+          {[p.ram, p.storage, p.warranty + " warranty"].filter(x => !x.startsWith("–")).map(x => <span key={x} className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] text-muted-foreground">{x}</span>)}
         </div>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3">
           <div className="min-w-0">
-            <p className="font-display whitespace-nowrap text-xs font-bold min-[390px]:text-sm sm:text-base xl:text-lg">{fmt(p.price)}</p>
+            <p className="font-display whitespace-nowrap text-xs font-bold text-white min-[390px]:text-sm sm:text-base xl:text-lg">{fmt(p.price)}</p>
             {p.old && <p className="text-xs text-muted-foreground line-through">{fmt(p.old)}</p>}
           </div>
-          <button onClick={onAdd} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:scale-110"><I name="plus" className="h-5 w-5" /></button>
+          <button onClick={onAdd} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-gradient text-white transition hover:scale-110 shadow-glow"><I name="plus" className="h-5 w-5" /></button>
         </div>
       </div>
     </article>
+  );
+}
+
+// Auto-sliding carousel component
+function AutoSlider({ items, renderItem, speed = "normal" }) {
+  const doubled = [...items, ...items];
+  return (
+    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      <div className={`slider-track gap-4 ${speed === "slow" ? "animate-slide-slow" : "animate-slide"}`}>
+        {doubled.map((item, i) => <div key={i} className="w-72 shrink-0">{renderItem(item, i)}</div>)}
+      </div>
+    </div>
   );
 }
 
@@ -237,24 +358,42 @@ function Index() {
   };
   const goShop = f => { setFilter(f); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); };
 
+  const phones = PRODUCTS.filter(p => p.cat === "Phones");
+  const laptops = PRODUCTS.filter(p => p.cat === "Laptops");
+  const services = [
+    { icon: "smartphone", title: "Phone Repairs", desc: "Screen, battery & charging port fixes", price: "From UGX 50,000" },
+    { icon: "laptop", title: "Laptop Maintenance", desc: "Software, upgrades & cleaning", price: "From UGX 80,000" },
+    { icon: "monitor", title: "Software Installation", desc: "OS, Office, antivirus & drivers", price: "From UGX 30,000" },
+    { icon: "shield-check", title: "Data Recovery", desc: "Recover lost files from any device", price: "From UGX 100,000" },
+    { icon: "wifi", title: "Network Setup", desc: "Home & office WiFi configuration", price: "From UGX 150,000" },
+    { icon: "cctv", title: "CCTV Installation", desc: "Security cameras & monitoring", price: "From UGX 500,000" },
+  ];
+
   return (
-    <div id="home" className="min-h-screen overflow-x-hidden bg-[#07090f] text-foreground">
+    <div id="home" className="relative min-h-screen overflow-x-hidden bg-[#050810] text-foreground">
+      {/* Ambient glow orbs */}
+      <div className="ambient-orb animate-pulse-glow" style={{width: '500px', height: '500px', background: '#3b82f6', top: '-100px', left: '-100px'}} />
+      <div className="ambient-orb animate-pulse-glow" style={{width: '400px', height: '400px', background: '#8b5cf6', top: '40%', right: '-100px', animationDelay: '2s'}} />
+      <div className="ambient-orb animate-pulse-glow" style={{width: '350px', height: '350px', background: '#f59e0b', bottom: '10%', left: '20%', animationDelay: '4s', opacity: 0.08}} />
+
       {/* Top banner */}
-      <div className="bg-brand-gradient px-4 py-2.5 text-center text-xs font-medium text-white">Same day delivery in Kampala · Upcountry next day · Pay with MoMo, Airtel or cash on delivery</div>
+      <div className="relative z-10 bg-brand-gradient px-4 py-2.5 text-center text-xs font-medium text-white">
+        <span className="inline-flex items-center gap-2"><I name="truck" className="h-3.5 w-3.5" />Same day delivery in Kampala · Upcountry next day · Pay with MoMo, Airtel or cash on delivery</span>
+      </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/5 bg-[#07090f]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/5 bg-[#050810]/80 backdrop-blur-2xl">
         <div className="mx-auto flex store-shell items-center gap-3 px-4 py-3 sm:px-6">
           <Logo />
-          <nav className="ml-6 hidden gap-5 text-sm lg:flex">
+          <nav className="ml-6 hidden gap-6 text-sm lg:flex">
             {[["Phones","phones"],["Laptops","laptops"],["TVs","tvs"],["Accessories","accessories"],["Deals","deals"]].map(([l,f]) => <button key={f} onClick={() => goShop(f)} className="nav-link font-medium">{l}</button>)}
             <a href="#services" className="nav-link font-medium">Repairs & IT</a>
             <a href="#contact" className="nav-link font-medium">Contact</a>
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <a href={callLink(CONTACTS[0].international)} className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-transparent transition hover:border-white/30"><I name="phone" className="h-4 w-4" /></a>
-            <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-black sm:flex"><I name="message-circle" className="h-4 w-4" />WhatsApp</a>
-            <button onClick={() => setOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-transparent transition hover:border-white/30">
+            <a href={callLink(CONTACTS[0].international)} className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:border-primary/50 hover:bg-primary/10"><I name="phone" className="h-4 w-4" /></a>
+            <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-black transition hover:scale-105"><I name="message-circle" className="h-4 w-4" />WhatsApp</a>
+            <button onClick={() => setOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 transition hover:border-primary/50 hover:bg-primary/10">
               <I name="shopping-bag" className="h-4 w-4" />
               {count > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">{count}</span>}
             </button>
@@ -264,7 +403,7 @@ function Index() {
 
       {/* Hero */}
       <section className="store-opening relative isolate flex items-center">
-        <div className="absolute inset-0 -z-10 grid-bg opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+        <div className="absolute inset-0 -z-10 grid-bg opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
         <div className="mx-auto grid w-full store-shell items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-6 md:py-14 xl:gap-12 xl:py-20">
           <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-white/90"><I name="sparkles" className="h-3.5 w-3.5 text-gold" />Kampala's premium tech store</span>
@@ -280,19 +419,13 @@ function Index() {
           </div>
           <div className="relative min-w-0 pb-5 md:pb-0">
             <div className="overflow-hidden rounded-3xl border border-white/10 hero-image-glow">
-              <img
-                src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1600&q=80"
-                alt="Premium smartphone, laptop and earbuds"
-                width={1600}
-                height={1008}
-                className="aspect-[1600/1008] h-auto w-full object-cover"
-              />
+              <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1600&q=80" alt="Premium smartphone, laptop and earbuds" width={1600} height={1008} className="aspect-[1600/1008] h-auto w-full object-cover" />
             </div>
-            <div className="absolute -bottom-5 left-4 flex animate-floaty items-center gap-3 rounded-2xl glass p-3 sm:left-8">
+            <div className="absolute -bottom-5 left-4 flex animate-floaty items-center gap-3 rounded-2xl glass-strong p-3 sm:left-8">
               <div className="grid h-10 w-10 place-items-center rounded-full bg-green-500/20"><I name="shield-check" className="h-5 w-5 text-green-400" /></div>
               <div><p className="text-sm font-semibold text-white">100% genuine</p><p className="text-xs text-muted-foreground">Tested & certified</p></div>
             </div>
-            <div className="absolute -top-4 right-4 hidden animate-floaty items-center gap-2 rounded-2xl glass p-3 sm:flex" style={{animationDelay:"1.5s"}}>
+            <div className="absolute -top-4 right-4 hidden animate-floaty items-center gap-2 rounded-2xl glass-strong p-3 sm:flex" style={{animationDelay:"1.5s"}}>
               <I name="star" className="h-5 w-5 fill-gold text-gold" /><p className="text-sm font-semibold text-white">4.9 rating</p>
             </div>
           </div>
@@ -300,7 +433,7 @@ function Index() {
       </section>
 
       {/* Brands marquee */}
-      <div className="border-y border-white/5 bg-white/[0.02] py-5">
+      <div className="relative z-10 border-y border-white/5 bg-white/[0.02] py-5">
         <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
           <div className="flex w-max animate-marquee gap-14">
             {[...BRANDS, ...BRANDS].map((b,i) => <span key={i} className="font-display text-lg font-semibold text-muted-foreground">{b}</span>)}
@@ -308,23 +441,82 @@ function Index() {
         </div>
       </div>
 
-      {/* Categories */}
-      <section className="mx-auto store-shell px-4 py-16 sm:px-6">
-        <h2 className="text-3xl font-bold text-white sm:text-4xl">Shop by category</h2>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[["smartphone","Phones","phones","iPhone, Samsung, Tecno…"],["laptop","Laptops","laptops","MacBook, HP, Dell"],["tv","Smart TVs","tvs","4K & LED"],["headphones","Accessories","accessories","Earbuds, chargers"]].map(([ic,t,f,d]) => (
-            <button key={f} onClick={() => goShop(f)} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card p-5 text-left transition hover:-translate-y-1 hover:border-primary/50 sm:p-6">
-              <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-primary/20 blur-2xl transition group-hover:bg-primary/40" />
-              <I name={ic} className="h-8 w-8 text-primary" />
-              <p className="mt-6 font-display text-lg font-semibold text-white">{t}</p>
-              <p className="text-xs text-muted-foreground">{d}</p>
-            </button>
-          ))}
+      {/* ===== SLIDING PHONES SECTION ===== */}
+      <section className="relative z-10 mx-auto store-shell px-4 py-16 sm:px-6">
+        <div className="mb-8 flex items-end justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Latest Arrivals</p>
+            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">📱 Trending Phones</h2>
+          </div>
+          <button onClick={() => goShop("phones")} className="hidden items-center gap-1 text-sm font-semibold text-primary sm:inline-flex">View all <I name="arrow-right" className="h-4 w-4" /></button>
         </div>
+        <AutoSlider items={phones} renderItem={(p) => (
+          <div className="premium-card group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-4">
+            <div className="aspect-square overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 to-transparent">
+              <img src={p.img} alt={p.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+            </div>
+            <div className="mt-3">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">{p.cond}</p>
+              <h3 className="mt-1 truncate text-sm font-semibold text-white">{p.name}</h3>
+              <div className="mt-2 flex items-center justify-between">
+                <p className="font-bold text-white">{fmt(p.price)}</p>
+                <button onClick={() => add(p)} className="grid h-8 w-8 place-items-center rounded-full bg-brand-gradient text-white"><I name="plus" className="h-4 w-4" /></button>
+              </div>
+            </div>
+          </div>
+        )} />
+      </section>
+
+      {/* ===== SLIDING LAPTOPS SECTION ===== */}
+      <section className="relative z-10 mx-auto store-shell px-4 py-8 sm:px-6">
+        <div className="mb-8 flex items-end justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Business & Personal</p>
+            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">💻 Premium Laptops</h2>
+          </div>
+          <button onClick={() => goShop("laptops")} className="hidden items-center gap-1 text-sm font-semibold text-primary sm:inline-flex">View all <I name="arrow-right" className="h-4 w-4" /></button>
+        </div>
+        <AutoSlider items={laptops} speed="slow" renderItem={(p) => (
+          <div className="premium-card group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-4">
+            <div className="aspect-square overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/10 to-transparent">
+              <img src={p.img} alt={p.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+            </div>
+            <div className="mt-3">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">{p.cond}</p>
+              <h3 className="mt-1 truncate text-sm font-semibold text-white">{p.name}</h3>
+              <div className="mt-2 flex items-center justify-between">
+                <p className="font-bold text-white">{fmt(p.price)}</p>
+                <button onClick={() => add(p)} className="grid h-8 w-8 place-items-center rounded-full bg-brand-gradient text-white"><I name="plus" className="h-4 w-4" /></button>
+              </div>
+            </div>
+          </div>
+        )} />
+      </section>
+
+      {/* ===== SLIDING SOFTWARE & MAINTENANCE SECTION ===== */}
+      <section id="services" className="relative z-10 mx-auto store-shell px-4 py-16 sm:px-6">
+        <div className="mb-8 text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Expert Services</p>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">🛠️ Software & Maintenance</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">Professional tech services to keep your devices running perfectly. Fast, reliable, and affordable.</p>
+        </div>
+        <AutoSlider items={services} speed="slow" renderItem={(s) => (
+          <div className="premium-card group h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-6">
+            <div className="mb-4 grid h-14 w-14 place-items-center rounded-xl bg-brand-gradient shadow-glow">
+              <I name={s.icon} className="h-7 w-7 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold text-white">{s.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+            <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4">
+              <p className="text-sm font-semibold text-primary">{s.price}</p>
+              <a href={waLink(`Hello Uma Tech, I need ${s.title}`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-accent">Book <I name="arrow-right" className="h-3 w-3" /></a>
+            </div>
+          </div>
+        )} />
       </section>
 
       {/* Shop */}
-      <section id="shop" className="mx-auto store-shell scroll-mt-20 px-4 pb-16 sm:px-6">
+      <section id="shop" className="relative z-10 mx-auto store-shell scroll-mt-20 px-4 pb-16 sm:px-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div><h2 className="text-3xl font-bold text-white sm:text-4xl">Featured products</h2><p className="mt-2 text-muted-foreground">Hand-picked, tested and ready to deliver.</p></div>
           <label className="flex w-full items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 focus-within:border-primary md:w-80">
@@ -335,7 +527,7 @@ function Index() {
         <div className="mt-6 grid min-w-0 grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div className="flex min-w-0 gap-2 overflow-x-auto scrollbar-hide pb-2">
             {[...FILTERS, ["saved", `Saved (${liked.length})`]].map(([f,l]) => (
-              <button key={f} onClick={() => setFilter(f)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-primary text-white" : "border border-white/10 bg-white/5 text-muted-foreground hover:text-white"}`}>{l}</button>
+              <button key={f} onClick={() => setFilter(f)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-brand-gradient text-white shadow-glow" : "border border-white/10 bg-white/5 text-muted-foreground hover:text-white"}`}>{l}</button>
             ))}
           </div>
           <label className="relative w-fit shrink-0"><span className="sr-only">Sort</span>
@@ -351,52 +543,35 @@ function Index() {
       </section>
 
       {/* Perks */}
-      <section className="mx-auto store-shell px-4 pb-16 sm:px-6">
-        <div className="grid gap-4 rounded-3xl border border-white/10 bg-card p-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-10 mx-auto store-shell px-4 pb-16 sm:px-6">
+        <div className="grid gap-4 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.03] to-transparent p-6 sm:grid-cols-2 lg:grid-cols-4">
           {[["truck","Same day delivery","Across Kampala"],["shield-check","Warranty","On every item"],["sparkles","100% genuine","New & UK used"],["wallet","Pay on delivery","MoMo, Airtel, card"]].map(([ic,t,d]) => (
             <div key={t} className="flex items-center gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15"><I name={ic} className="h-6 w-6 text-primary" /></span><div className="min-w-0"><p className="font-semibold text-white">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div></div>
           ))}
         </div>
       </section>
 
-      {/* Services */}
-      <section id="services" className="relative scroll-mt-20 overflow-hidden border-y border-white/5 bg-white/[0.02] py-16">
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
-        <div className="mx-auto store-shell px-4 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Repairs & IT</p>
-          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Fixed fast. Done right.</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[["smartphone","Phone repairs","Screens, batteries, charging ports — most fixed same day."],["wrench","Laptop & IT support","Upgrades, software, networks and office setup."],["cctv","CCTV installation","Home and business security cameras, installed and configured."]].map(([ic,t,d]) => (
-              <div key={t} className="rounded-2xl border border-white/10 glass p-6 transition hover:border-accent/50">
-                <I name={ic} className="h-8 w-8 text-accent" /><h3 className="mt-5 text-xl font-semibold text-white">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p>
-                <a href={waLink(`Hello Uma Tech, I'd like to book: ${t}`)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">Book on WhatsApp <I name="arrow-right" className="h-4 w-4" /></a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How it works */}
-      <section className="mx-auto store-shell px-4 py-16 sm:px-6">
+      <section className="relative z-10 mx-auto store-shell px-4 py-16 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-primary">How it works</p>
         <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Your new device in 3 easy steps</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[["grid-3x3","1. Pick your device","Browse, compare and save your favourites."],["message-circle","2. Order on WhatsApp","We confirm stock and price in minutes."],["credit-card","3. Pay on delivery","Check it works, then pay with MoMo, Airtel or cash."]].map(([ic,t,d]) => (
-            <div key={t} className="relative overflow-hidden rounded-2xl border border-white/10 bg-card p-6"><span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow"><I name={ic} className="h-6 w-6 text-white" /></span><h3 className="mt-5 text-xl font-semibold text-white">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div>
+            <div key={t} className="premium-card relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-6"><span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-gradient shadow-glow"><I name={ic} className="h-6 w-6 text-white" /></span><h3 className="mt-5 text-xl font-semibold text-white">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div>
           ))}
         </div>
-        <div className="mt-6 grid gap-6 overflow-hidden rounded-3xl border border-primary/30 bg-[radial-gradient(circle_at_0%_0%,rgba(59,130,246,0.25),transparent_60%)] p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div><span className="inline-flex items-center gap-2 text-sm font-semibold text-gold"><I name="refresh-cw" className="h-4 w-4" />Trade-in</span><h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Swap your old phone for a better one</h3><p className="mt-2 text-muted-foreground">Bring your old phone or laptop and pay only the difference. Get a free valuation on WhatsApp.</p></div>
-          <a href={waLink("Hello Uma Tech, I'd like a trade-in valuation for my device")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 font-semibold text-white shadow-glow transition hover:scale-[1.03]">Get my valuation <I name="arrow-right" className="h-4 w-4" /></a>
+        <div className="mt-6 gradient-border rounded-3xl p-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="md:col-span-1"><span className="inline-flex items-center gap-2 text-sm font-semibold text-gold"><I name="refresh-cw" className="h-4 w-4" />Trade-in</span><h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Swap your old phone for a better one</h3><p className="mt-2 text-muted-foreground">Bring your old phone or laptop and pay only the difference. Get a free valuation on WhatsApp.</p></div>
+          <a href={waLink("Hello Uma Tech, I'd like a trade-in valuation for my device")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 font-semibold text-white shadow-glow transition hover:scale-[1.03] md:mt-0">Get my valuation <I name="arrow-right" className="h-4 w-4" /></a>
         </div>
       </section>
 
       {/* Reviews */}
-      <section className="mx-auto store-shell px-4 py-16 sm:px-6">
+      <section className="relative z-10 mx-auto store-shell px-4 py-16 sm:px-6">
         <h2 className="text-3xl font-bold text-white sm:text-4xl">Loved by Kampala</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[["Fast delivery and the phone was exactly as described.","Sample customer, Ntinda"],["Fixed my laptop screen the same day. Great service.","Sample customer, Kololo"],["Fair prices and honest advice. I will buy again.","Sample customer, Makindye"]].map(([t,n]) => (
-            <figure key={n} className="rounded-2xl border border-white/10 bg-card p-6">
+            <figure key={n} className="premium-card rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-transparent p-6">
               <div className="flex gap-1">{Array.from({length:5}).map((_,i) => <I key={i} name="star" className="h-4 w-4 fill-gold text-gold" />)}</div>
               <blockquote className="mt-4 text-lg text-white">"{t}"</blockquote><figcaption className="mt-4 text-sm text-muted-foreground">{n}</figcaption>
             </figure>
@@ -405,11 +580,11 @@ function Index() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+      <section className="relative z-10 mx-auto max-w-3xl px-4 pb-16 sm:px-6">
         <h2 className="text-center text-3xl font-bold text-white sm:text-4xl">Questions? Answered.</h2>
         <div className="mt-8 space-y-3">
           {[["Are your phones genuine?","Yes. Every device is tested and certified before sale, both brand new and UK used."],["What does UK used mean?","Clean, lightly used devices imported from the UK, fully checked and covered by our warranty."],["How does delivery work?","Same day in Kampala and next day upcountry. Or pick up from our shop for free."],["How can I pay?","MTN MoMo, Airtel Money, card or cash — you pay when your device arrives."]].map(([qq,a]) => (
-            <details key={qq} className="group rounded-2xl border border-white/10 bg-card p-5 open:border-primary/50">
+            <details key={qq} className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 open:border-primary/50">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-white">{qq}<I name="chevron-down" className="h-5 w-5 shrink-0 transition group-open:rotate-180" /></summary>
               <p className="mt-3 text-sm text-muted-foreground">{a}</p>
             </details>
@@ -417,23 +592,54 @@ function Index() {
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="mx-auto store-shell scroll-mt-20 px-4 pb-16 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-gradient p-5 text-white sm:p-8 xl:p-12">
-          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent/40 blur-3xl" />
-          <div className="relative grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-            <div><h2 className="text-3xl font-bold sm:text-4xl">Visit or chat with us today</h2><p className="mt-3 opacity-80">Ask for the latest prices, trade-ins and stock — we reply fast on WhatsApp.</p>
-              <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:scale-[1.03]"><I name="message-circle" className="h-5 w-5 text-[#25D366]" />Chat on WhatsApp</a></div>
-            <ul className="space-y-3 text-sm">
-              <li className="flex gap-3"><I name="map-pin" className="h-5 w-5 shrink-0" />{SHOP.addr}</li>
-              <li className="flex gap-3"><I name="clock" className="h-5 w-5 shrink-0" />{SHOP.hours}</li>
-              <li><ContactNumbers /></li>
-            </ul>
+      {/* ===== PREMIUM CONTACT SECTION ===== */}
+      <section id="contact" className="relative z-10 mx-auto store-shell scroll-mt-20 px-4 pb-16 sm:px-6">
+        <div className="relative overflow-hidden rounded-3xl contact-premium p-6 sm:p-10 xl:p-14">
+          {/* Decorative elements */}
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-purple-500/15 blur-3xl" />
+          <div className="absolute right-10 top-10 h-32 w-32 rounded-full bg-gold/10 blur-2xl" />
+
+          <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Get in Touch</p>
+              <h2 className="mt-3 text-4xl font-bold text-white sm:text-5xl">Let's talk tech.</h2>
+              <p className="mt-4 text-lg text-white/70">Ask for the latest prices, trade-ins and stock — we reply fast on WhatsApp. Our team is ready to help you find the perfect device.</p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-black transition hover:scale-105 shadow-glow-gold"><I name="message-circle" className="h-5 w-5" />Chat on WhatsApp</a>
+                <a href={callLink(CONTACTS[0].international)} className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 font-semibold text-white transition hover:bg-white/10"><I name="phone" className="h-5 w-5" />Call Now</a>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <ContactNumbers />
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/20"><I name="map-pin" className="h-5 w-5 text-primary" /></div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Visit our store</p>
+                    <p className="font-semibold text-white">{SHOP.addr}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/20"><I name="clock" className="h-5 w-5 text-primary" /></div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Working hours</p>
+                    <p className="font-semibold text-white">{SHOP.hours}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-white/5 pb-28 pt-10 lg:pb-10">
+      <footer className="relative z-10 border-t border-white/5 pb-28 pt-10 lg:pb-10">
         <div className="mx-auto flex store-shell flex-col items-center gap-5 px-4 text-center sm:px-6">
           <Logo />
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">{CONTACTS.map(c => <a key={c.phone} href={callLink(c.international)} className="inline-flex items-center gap-2 text-sm text-muted-foreground"><I name="phone" className="h-4 w-4" />{c.phone}</a>)}</div>
@@ -443,31 +649,33 @@ function Index() {
       </footer>
 
       {/* Toast */}
-      <div role="status" className={`fixed bottom-24 left-1/2 lg:bottom-6 z-50 -translate-x-1/2 w-max max-w-[92vw] truncate rounded-full glass px-5 py-3 text-sm font-medium shadow-glow transition ${toast ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>✓ {toast} added <button onClick={() => setOpen(true)} className="ml-2 text-primary">View cart</button></div>
+      <div role="status" className={`fixed bottom-24 left-1/2 lg:bottom-6 z-50 -translate-x-1/2 w-max max-w-[92vw] truncate rounded-full glass-strong px-5 py-3 text-sm font-medium shadow-glow transition ${toast ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>✓ {toast} added <button onClick={() => setOpen(true)} className="ml-2 text-primary">View cart</button></div>
 
       {/* Floating WhatsApp */}
       <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-glow transition hover:scale-110 lg:grid"><I name="message-circle" className="h-7 w-7" /></a>
 
       {/* Mobile bottom bar */}
-      <nav className="store-bottom-nav fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 rounded-2xl border border-white/10 glass p-1.5 lg:hidden">
+      <nav className="store-bottom-nav fixed inset-x-3 bottom-3 z-40 grid grid-cols-4 rounded-2xl border border-white/10 glass-strong p-1.5 lg:hidden">
         <a href="#home" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-muted-foreground"><I name="home" className="h-5 w-5" />Home</a>
         <button onClick={() => goShop("all")} className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-muted-foreground"><I name="grid-3x3" className="h-5 w-5" />Shop</button>
         <a href={waLink("Hello Uma Tech")} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-[#25D366]"><I name="message-circle" className="h-5 w-5" />WhatsApp</a>
-        <button onClick={() => setOpen(true)} className="relative flex flex-col items-center gap-0.5 rounded-xl bg-primary py-1.5 text-[11px] text-white"><I name="shopping-bag" className="h-5 w-5" />Cart{count > 0 && ` (${count})`}</button>
+        <button onClick={() => setOpen(true)} className="relative flex flex-col items-center gap-0.5 rounded-xl bg-brand-gradient py-1.5 text-[11px] text-white"><I name="shopping-bag" className="h-5 w-5" />Cart{count > 0 && ` (${count})`}</button>
       </nav>
 
       {/* Quick view */}
       {view && (
         <div className="fixed inset-0 z-50 grid place-items-end sm:place-items-center sm:p-6">
-          <div onClick={() => setView(null)} className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-          <div className="relative grid max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-white/10 bg-card sm:grid-cols-2 sm:rounded-3xl">
+          <div onClick={() => setView(null)} className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+          <div className="relative grid max-h-[92svh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#0a0f1e] sm:grid-cols-2 sm:rounded-3xl">
             <button onClick={() => setView(null)} className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full glass"><I name="x" className="h-4 w-4" /></button>
-            <div className="grid aspect-[4/3] place-items-center sm:aspect-square bg-[radial-gradient(circle_at_50%_30%,hsl(var(--secondary)),hsl(var(--card)))] p-10"><DeviceArt cat={view.cat} /></div>
+            <div className="grid aspect-[4/3] place-items-center sm:aspect-square bg-gradient-to-br from-primary/10 to-transparent p-10">
+              {view.img ? <img src={view.img} alt={view.name} className="h-full w-full object-cover rounded-xl" /> : <DeviceArt cat={view.cat} />}
+            </div>
             <div className="flex flex-col gap-4 p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">{view.cat} · {view.cond}</p>
               <h3 className="text-2xl font-bold text-white">{view.name}</h3>
               <div><p className="font-display text-2xl font-bold text-white">{fmt(view.price)}</p>{view.old && <p className="text-sm text-muted-foreground line-through">{fmt(view.old)}</p>}</div>
-              <dl className="grid grid-cols-3 gap-2 text-center">{[["RAM",view.ram],["Storage",view.storage],["Warranty",view.warranty]].map(([k,v]) => <div key={k} className="rounded-xl bg-secondary p-3"><dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="text-sm font-semibold text-white">{v}</dd></div>)}</dl>
+              <dl className="grid grid-cols-3 gap-2 text-center">{[["RAM",view.ram],["Storage",view.storage],["Warranty",view.warranty]].map(([k,v]) => <div key={k} className="rounded-xl bg-white/5 p-3"><dt className="text-[11px] text-muted-foreground">{k}</dt><dd className="text-sm font-semibold text-white">{v}</dd></div>)}</dl>
               <ul className="space-y-2 text-sm text-muted-foreground">{["Tested & certified genuine","Same day Kampala delivery","Pay on delivery"].map(x => <li key={x} className="flex gap-2"><I name="badge-check" className="h-4 w-4 shrink-0 text-green-400" />{x}</li>)}</ul>
               <div className="mt-auto grid gap-2 sm:grid-cols-2">
                 <button onClick={() => { add(view); setView(null); }} className="rounded-full bg-brand-gradient py-3 font-semibold text-white shadow-glow">Add to cart</button>
@@ -480,14 +688,14 @@ function Index() {
 
       {/* Cart drawer */}
       <div className={`fixed inset-0 z-50 transition ${open ? "" : "pointer-events-none"}`}>
-        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-card transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/80 backdrop-blur-md transition ${open ? "opacity-100" : "opacity-0"}`} />
+        <aside className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0a0f1e] transition duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex items-center justify-between border-b border-white/10 p-5"><h2 className="text-xl font-bold text-white">Your cart</h2><button onClick={() => setOpen(false)}><I name="x" className="h-5 w-5" /></button></div>
           <div className="flex-1 space-y-3 overflow-y-auto p-5">
             {count === 0 && <p className="py-10 text-center text-muted-foreground">Your cart is empty.</p>}
             {Object.entries(cart).map(([id,n]) => { const p = PRODUCTS.find(x => x.id === id); if (!p) return null; return (
-              <div key={id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-secondary p-3">
-                <div className="h-14 w-14"><DeviceArt cat={p.cat} /></div>
+              <div key={id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-white/5 p-3">
+                <div className="h-14 w-14 overflow-hidden rounded-lg">{p.img ? <img src={p.img} className="h-full w-full object-cover" /> : <DeviceArt cat={p.cat} />}</div>
                 <div className="min-w-0"><p className="truncate text-sm font-semibold text-white">{p.name}</p><p className="text-xs text-muted-foreground">{fmt(p.price)}</p></div>
                 <div className="flex items-center gap-2"><button onClick={() => chg(id,-1)} className="grid h-7 w-7 place-items-center rounded-full border border-white/10"><I name="minus" className="h-3 w-3" /></button><span className="w-4 text-center text-sm text-white">{n}</span><button onClick={() => chg(id,1)} className="grid h-7 w-7 place-items-center rounded-full border border-white/10"><I name="plus" className="h-3 w-3" /></button></div>
               </div>
@@ -496,7 +704,7 @@ function Index() {
           {count > 0 && (
             <div className="space-y-3 border-t border-white/10 p-5">
               <div className="grid grid-cols-3 gap-2">{[["kampala","Kampala"],["upcountry","Upcountry"],["pickup","Pickup"]].map(([v,l]) => (
-                <button key={v} onClick={() => setDelivery(v)} className={`rounded-lg px-2 py-2 text-xs font-medium ${delivery === v ? "bg-primary text-white" : "border border-white/10 text-muted-foreground"}`}>{l}</button>
+                <button key={v} onClick={() => setDelivery(v)} className={`rounded-lg px-2 py-2 text-xs font-medium ${delivery === v ? "bg-brand-gradient text-white" : "border border-white/10 text-muted-foreground"}`}>{l}</button>
               ))}</div>
               <div className="flex justify-between text-sm text-muted-foreground"><span>Subtotal</span><span>{fmt(sub)}</span></div>
               <div className="flex justify-between text-sm text-muted-foreground"><span>Delivery</span><span>{fmt(fee)}</span></div>
